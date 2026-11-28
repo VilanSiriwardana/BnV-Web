@@ -8,7 +8,6 @@ import type { LoveSiteConfig } from '../config';
 import { progressValue, usePersistedValue } from '../engine/hidden-hearts';
 import { useLoveScroll } from '../engine/scroll-engine';
 import { useQuiet } from '../engine/use-quiet';
-import { AfterglowGifts } from './afterglow-gifts';
 import { AfterglowNotes } from './afterglow-notes';
 import { AfterglowSecret } from './afterglow-secret';
 import { HeartDivider } from './letter-ornaments';
@@ -58,7 +57,6 @@ export function Afterglow({ site, onReplay }: Props) {
             </div>
           </div>
         )}
-        {room.gifts && <AfterglowGifts slug={site.slug} gifts={room.gifts} />}
         {room.openWhen && room.openWhen.length > 0 && (
           <AfterglowNotes
             slug={site.slug}

@@ -95,22 +95,6 @@ export type LoveSiteConfig = {
   wish?: { mode?: 'candle' | 'star' };
   finale?: { spell?: { line1?: string; line2?: string } };
   afterglow?: {
-    gifts?: {
-      mode: 'pick-one' | 'open-all' | 'sequence';
-      items: {
-        id: string;
-        label: string;
-        title: string;
-        text: string;
-        plan?: {
-          startsAt: string;
-          durationMin: number;
-          place: string;
-          mapsQuery?: string;
-          note?: string;
-        };
-      }[];
-    };
     openWhen?: {
       id: string;
       label: string;

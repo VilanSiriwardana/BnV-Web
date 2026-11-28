@@ -31,12 +31,6 @@ describe('love site config', () => {
         expect(w.length).toBeLessThanOrEqual(14);
       });
     }
-    const gifts = site.afterglow?.gifts;
-    if (gifts) {
-      expect(gifts.items).toHaveLength(3);
-      if (gifts.mode !== 'open-all')
-        expect(gifts.items.filter((g) => g.plan).length).toBeLessThanOrEqual(1);
-    }
     if (site.letter.voice)
       expect(site.letter.voice.transcript.trim()).not.toBe('');
     site.gallery.forEach((p) => {
@@ -58,11 +52,8 @@ describe('love site config', () => {
     }
   });
 
-  it('dates plans and note locks with an explicit offset', () => {
+  it('dates note locks with an explicit offset', () => {
     const offset = /(Z|[+-]\d{2}:\d{2})$/;
-    site.afterglow?.gifts?.items.forEach((g) => {
-      if (g.plan) expect(g.plan.startsAt).toMatch(offset);
-    });
     site.afterglow?.openWhen?.forEach((n) => {
       if (n.unlockAt) expect(n.unlockAt).toMatch(offset);
     });

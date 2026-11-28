@@ -1262,3 +1262,19 @@ Implemented M28–M33 in the order M28 → M32 → M29 → M31 → M30 → M33:
 - Config (user decisions): boss `LEGENDARY QUEEN`; regular `LEGENDARY` → `FLAWLESS` (removed from spares); test allows boss ≤ 16 characters.
 - Auto-prompt (user request): `buildStarlight` dispatches `RANGE_PROMPT_EVENT` (`session.ts`) on `#starlight` when the launcher fades in; `starlight.tsx` opens the overlay menu once per visit (not after `rangeDone`, not in Calm; site Replay re-arms it) and snaps back to the stage after a fast flick. Lenis stays stopped until Play or Exit.
 - Checks: eslint clean, vitest 155/155 for `src/features/love`; typecheck shows only the existing `PageProps` (excluded next-env) and `dance-reel-player.ts` TS2352. Manual QA pending.
+
+## 2026-11-29: Love Site gift row scroll clipping
+
+- Root cause: drei `View` scissor uses R3F `state.size.top`, which R3F measures with a 50 ms scroll debounce; the 30 fps gift ticker redrew with a stale canvas top, so gifts drifted and clipped while scrolling.
+- Fix: `canvas/gift-3d.tsx` `GiftCanvas` passes `resize={{ scroll: true, debounce: { scroll: 0, resize: 0 } }}`.
+
+## 2026-11-29: Love Site QA follow-ups (gifts removed, New Year note, jump buttons)
+
+- Removed the "Three little gifts" row: `afterglow.tsx` render, `afterglow.gifts` config/type/tests, `progressSet` `'gifts'` name, and the gift-only files (`afterglow-gifts`, `gift-box`, `gift-3d`, `gift-stage`, `gift-textures`, `gift-ribbon`, `countdown`, `ics` + tests).
+- Open-when note `note-christmas` → `note-new-year` ("Open when we walk into the new year"), new copy (not a "first").
+- New `ui/jump-buttons.tsx`: top/end buttons bottom-right (`right-14`, clear of the scrollbar), unlocked when `#finale` intersects and remembered via `loveKey(slug,'reachedFinale')`; Calm jumps instantly.
+
+## 2026-11-29: Timeline spiral card placement fixes
+
+- `sections/timeline.tsx`: desktop cards now `md:z-20` (no longer overlapped by later nodes/labels), width `min(26rem, 100% - 2rem)`, titles `hyphens-auto break-normal`.
+- `place()` measures each card: prefers alternating above/below, flips side if it would overflow the stage, then clamps top/left in px inside a 16px margin; re-runs after `document.fonts.ready`. Mobile docking unchanged.

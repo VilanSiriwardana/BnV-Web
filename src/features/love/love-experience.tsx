@@ -36,6 +36,7 @@ import { Wish } from './sections/wish';
 import { CalmModeToggle } from './ui/calm-mode-toggle';
 import { FoundChip } from './ui/found-chip';
 import { HuntIntroDialog } from './ui/hunt-intro-dialog';
+import { JumpButtons } from './ui/jump-buttons';
 import { LoveSlugContext } from './ui/hidden-heart';
 import { MusicToggle } from './ui/music-toggle';
 import { LoveCursor } from './ui/love-cursor';
@@ -244,6 +245,7 @@ function LoveStory({ site }: { site: LoveSiteConfig }) {
       />
       {entered && <MusicToggle />}
       {entered && <FoundChip slug={site.slug} />}
+      {entered && <JumpButtons slug={site.slug} />}
       <HuntIntroDialog
         open={hunt}
         onClose={() => {

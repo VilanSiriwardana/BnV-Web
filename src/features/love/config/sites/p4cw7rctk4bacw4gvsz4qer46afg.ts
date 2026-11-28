@@ -358,36 +358,6 @@ export const site: LoveSiteConfig = {
   // TODO(owner): replace every Afterglow placeholder below (Phase 10). Plan: general place only,
   // never a home address; startsAt needs an explicit offset.
   afterglow: {
-    gifts: {
-      mode: 'sequence',
-      items: [
-        {
-          id: 'gift-song',
-          label: 'The lavender one',
-          title: 'A song, only ours',
-          text: 'The next time it plays, wherever we are, the next dance is mine.',
-        },
-        {
-          id: 'gift-plan',
-          label: 'The rose one',
-          title: 'Dinner by the sea',
-          text: 'One evening, just us, the sea and no phones. I have already booked it.',
-          plan: {
-            startsAt: '2026-12-06T18:30:00+05:30',
-            durationMin: 180,
-            place: 'A quiet table by the sea, Colombo',
-            mapsQuery: 'Galle Face Green, Colombo',
-            note: 'Wear something comfortable. I will pick you up at six.',
-          },
-        },
-        {
-          id: 'gift-promise',
-          label: 'The golden one',
-          title: 'A promise',
-          text: 'One whole Sunday, every month, planned entirely by you. I will not complain once.',
-        },
-      ],
-    },
     openWhenIntro:
       'Open these whenever you need them, okay? I’m always here, and you’re never too much 🥹 You matter to me more than I can put into words, every single day 💗',
     openWhen: [
@@ -416,11 +386,11 @@ export const site: LoveSiteConfig = {
         ],
       },
       {
-        id: 'note-christmas',
-        label: 'Open on Christmas morning',
+        id: 'note-new-year',
+        label: 'Open when we walk into the new year',
         paragraphs: [
-          'Our first Christmas together 🥳 I hope there’s something warm in your hands and something silly on the radio 😋',
-          'Thank you for being the best gift of my whole year 🦄',
+          'Another year, and somehow I still get to walk into it holding your hand 🥂 Whatever it brings, we’ve already proven we can handle it together 😌',
+          'So here’s my one resolution: love you louder, laugh with you more, and keep choosing you every single day 💗',
         ],
       },
     ],

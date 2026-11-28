@@ -68,13 +68,12 @@ describe('hidden hearts', () => {
     expect(createPersistedSet('love:c:hearts').count()).toBe(0);
   });
 
-  it('resetProgress clears gifts, notes, hearts and the wish', () => {
+  it('resetProgress clears notes, hearts and the wish', () => {
     vi.stubGlobal('localStorage', memoryStore());
-    for (const n of ['gifts', 'notes', 'hearts'] as const)
-      progressSet('r', n).add('x');
+    for (const n of ['notes', 'hearts'] as const) progressSet('r', n).add('x');
     progressValue('r', 'wish').set('forever');
     resetProgress('r');
-    for (const n of ['gifts', 'notes', 'hearts'] as const)
+    for (const n of ['notes', 'hearts'] as const)
       expect(progressSet('r', n).count()).toBe(0);
     expect(progressValue('r', 'wish').get()).toBe('');
   });
