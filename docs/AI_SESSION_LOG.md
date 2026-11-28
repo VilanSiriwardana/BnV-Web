@@ -1217,3 +1217,14 @@ Implemented M28–M33 in the order M28 → M32 → M29 → M31 → M30 → M33:
 - `next.config.ts`: `experimental.optimizePackageImports` for drei and framer-motion.
 - Skipped (already handled or not loaded): favicon-heart.svg and dance-vid.mp4 unreferenced; GiftCanvas already gated by `near`; gallery images already lazy via next/image; postprocessing already tier-gated; hidden tabs already pause rAF.
 - Not measured: Next 16 build output lists no per-route sizes; Lighthouse not run in this session.
+
+## 2026-11-28 — Love Site copy personalised from the Vilan & Buwi reference
+
+- Content only in `src/features/love/config/sites/p4cw7rctk4bacw4gvsz4qer46afg.ts`: copy lines, 8 memories, 5-entry timeline (Dec 2025 start, Feb 2026 public announcement, May 2026 first photoshoot, Sep 2026 graduation featured, today), letter, 12 reasons, secret note wording.
+- Birthday kept at 2026-11-29; gifts, photos, ids and hidden hint unchanged. Config tests and `tsc` pass.
+
+## 2026-11-28 — Dance Reel smoothing
+
+- `scripts/prepare-dance-video.mjs`: opening (source frames 1–32, rise + hand-take) interpolated 4× with ffmpeg `minterpolate` before RVM matting; manifest gains `warp` (opening gets 35% of scroll) and `dip` is now stored in scroll space. 121 → 210 frames; desktop 7.2 MB, mobile 4.3 MB.
+- `dance-reel-math.ts`: `frameFloat`, `warpProgress` (identity without `warp`). `dance-reel-player.ts`: crossfades neighbouring frames, falls back to nearest frame.
+- Dev setup: installed ffmpeg (winget Gyan.FFmpeg) and `private/matte-venv` (Python 3.13, torch CPU).

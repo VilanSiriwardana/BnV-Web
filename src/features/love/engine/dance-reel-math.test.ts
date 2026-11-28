@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { damp, frameAt, loadOrder, windowAround } from './dance-reel-math';
+import {
+  damp,
+  frameAt,
+  frameFloat,
+  loadOrder,
+  warpProgress,
+  windowAround,
+} from './dance-reel-math';
 
 describe('frameAt', () => {
   it('maps progress to the nearest frame and clamps', () => {
@@ -45,5 +52,40 @@ describe('damp', () => {
     const step = damp(0, 1, 0.016, 4);
     expect(step).toBeGreaterThan(0);
     expect(step).toBeLessThan(1);
+  });
+});
+
+describe('frameFloat', () => {
+  it('maps progress to a fractional frame and clamps', () => {
+    expect(frameFloat(0.5, 5)).toBe(2);
+    expect(frameFloat(0.125, 5)).toBe(0.5);
+    expect(frameFloat(2, 5)).toBe(4);
+    expect(frameFloat(0.3, 1)).toBe(0);
+  });
+});
+
+describe('warpProgress', () => {
+  const warp = [
+    [0, 0],
+    [0.35, 0.59],
+    [1, 1],
+  ] as const;
+
+  it('is the identity without points', () => {
+    expect(warpProgress(0.4)).toBe(0.4);
+    expect(warpProgress(0.4, [])).toBe(0.4);
+  });
+
+  it('hits keypoints and interpolates between them', () => {
+    expect(warpProgress(0, warp)).toBe(0);
+    expect(warpProgress(0.35, warp)).toBeCloseTo(0.59);
+    expect(warpProgress(1, warp)).toBe(1);
+    expect(warpProgress(0.175, warp)).toBeCloseTo(0.295);
+  });
+
+  it('clamps out-of-range progress', () => {
+    expect(warpProgress(-1, warp)).toBe(0);
+    expect(warpProgress(5, warp)).toBe(1);
+    expect(warpProgress(Number.NaN, warp)).toBe(0);
   });
 });
