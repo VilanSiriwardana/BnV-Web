@@ -73,3 +73,12 @@ export const CURSOR_DEFAULT = toCursor(arrowSvg, 2, 2, 'auto');
 export const CURSOR_POINTER = toCursor(handSvg, 14, 2, 'pointer');
 export const CURSOR_GRAB = toCursor(grabSvg(0), 16, 16, 'grab');
 export const CURSOR_GRABBING = toCursor(grabSvg(6), 16, 16, 'grabbing');
+
+// Canvas hovers (gallery frames, memory orbs) flag the love root; love-cursor.tsx styles it.
+// A body inline cursor is masked by the root's own cursor rule, so it never showed.
+export function setLoveHover(on: boolean) {
+  const root = document.querySelector<HTMLElement>('[data-love-root]');
+  if (!root) return;
+  if (on) root.setAttribute('data-hover', '');
+  else root.removeAttribute('data-hover');
+}

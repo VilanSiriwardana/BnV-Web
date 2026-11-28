@@ -20,6 +20,7 @@ export const site: LoveSiteConfig = {
     danceLine:
       'You were my dance partner before you were my girl, and you’re still the only one I want for every spin and every dip.',
     wishPrompt: 'Make a wish',
+    wishName: 'Baby',
     wishDone: 'Just say you will be loved. You always will be.',
     letterTitle: 'A letter for you',
     finaleName: 'Baby',
@@ -34,7 +35,7 @@ export const site: LoveSiteConfig = {
       "I didn't know I was drawing you a heart.",
       'University really saved its best plot twist for the end.',
     ],
-    blowHint: "I'll listen for your breath. Nothing is recorded or sent.",
+    blowHint: "Blow for me, baby. I promise I'm only listening.",
     afterglowTitle: 'Afterglow',
     afterglowIntro:
       'For when you want to stay a little longer, my pretty lady. A few small things, kept just for you.',

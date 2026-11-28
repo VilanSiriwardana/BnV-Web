@@ -23,6 +23,7 @@ type Options = {
   onBlown: () => void;
 };
 
+const BOOST_AFTER_MS = 4000;
 const noSubscribe = () => () => {};
 const readSupported = () =>
   typeof navigator.mediaDevices?.getUserMedia === 'function';
@@ -75,8 +76,22 @@ export function useBlow({ enabled, sectionRef, onProgress, onBlown }: Options) {
     let last = begin;
     const samples: number[] = [];
     let state = calibrate([]);
+    let peak = 0;
+    let boosted = false;
     const loop = (now: number) => {
       if (id !== run.current) return;
+      // Nothing heard for a while: reopen once with auto gain so faint earbud mics register.
+      if (!boosted && peak < 0.05 && now - begin > BOOST_AFTER_MS) {
+        boosted = true;
+        void openMic({ boost: true })
+          .then((next) => {
+            if (id !== run.current) return next.stop();
+            input.stop();
+            input = next;
+            mic.current = next;
+          })
+          .catch(() => {});
+      }
       try {
         const f = input.read();
         if (now - begin < CALIBRATE_MS) {
@@ -85,6 +100,7 @@ export function useBlow({ enabled, sectionRef, onProgress, onBlown }: Options) {
         } else {
           state = updateBlow(state, f.rms, f.lowRatio, f.flatness, now - last);
           cb.current.onProgress(state.blow);
+          peak = Math.max(peak, state.blow);
         }
         last = now;
         if (state.blow >= 1) {

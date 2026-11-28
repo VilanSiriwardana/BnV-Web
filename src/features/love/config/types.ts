@@ -33,6 +33,8 @@ export type LoveSiteConfig = {
     danceTitle: string;
     danceLine: string;
     wishPrompt: string;
+    /** Wish heading name; default recipient name. */
+    wishName?: string;
     wishDone: string;
     letterTitle: string;
     finaleMessage: string;

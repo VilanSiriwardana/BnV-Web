@@ -4,13 +4,15 @@
 export const reasons = { progress: 0, active: false, leaving: false, exit: 0 };
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+/** Share of the stage the shut cover holds before anything turns, so the book never feels rushed. */
+export const BOOK_LEAD = 0.3;
 
 /**
  * Blueprint 065: the book's scroll segments. One for the cover, one per leaf turn (n − 1),
  * one to close the book. `page` is the 1-based spread on show (0 while the cover is shut).
  */
 export function bookPhase(p: number, n: number) {
-  const s = clamp01(p) * (n + 1);
+  const s = clamp01((p - BOOK_LEAD) / (1 - BOOK_LEAD)) * (n + 1);
   const cover = clamp01(s);
   const turned = Math.min(Math.max(0, n - 1), Math.max(0, s - 1));
   const close = clamp01(s - n);
@@ -20,5 +22,5 @@ export function bookPhase(p: number, n: number) {
 
 /** Scroll progress that centres spread i (0-based) on screen. */
 export function bookProgressFor(i: number, n: number) {
-  return Math.min(1, (i + 1.2) / (n + 1));
+  return Math.min(1, BOOK_LEAD + ((1 - BOOK_LEAD) * (i + 1.2)) / (n + 1));
 }

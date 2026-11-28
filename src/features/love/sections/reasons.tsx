@@ -20,7 +20,7 @@ export function Reasons({ title, hint, items }: Props) {
   if (items.length === 0) return null;
   const book = !quiet && tier !== 'low' && tier !== 'static';
   return (
-    <LoveSection id="reasons" depth={1} stage="250vh">
+    <LoveSection id="reasons" depth={1} stage="360vh">
       <h2 id="reasons-title" className={sectionTitle}>
         {title}
       </h2>

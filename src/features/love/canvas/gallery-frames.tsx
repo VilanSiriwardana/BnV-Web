@@ -12,6 +12,9 @@ import {
   MeshBasicMaterial,
   MeshStandardMaterial,
   Object3D,
+  Path,
+  Shape,
+  ShapeGeometry,
   type Texture,
   Vector3,
 } from 'three';
@@ -39,12 +42,13 @@ import {
 } from '../engine/gallery-textures';
 import { TIERS, type Tier } from '../engine/tiers';
 import { mirrorTexture, oldMapTexture } from './gallery-surfaces';
-import { CURSOR_POINTER } from '../ui/cursor-svgs';
+import { setLoveHover } from '../ui/cursor-svgs';
 import { projectRadius, projectToScreen } from './projection';
 
 const { damp } = MathUtils;
 const BORDER = 0.09;
 const MAT = 0.035;
+const RIM = 0.03;
 const DECOR = ['map', 'mirror', 'empty', 'map'] as const;
 const RESIDENCY_EVERY = 0.15; // seconds
 const PLACEHOLDER = new Color('#3a2a30');
@@ -98,6 +102,34 @@ export function GalleryFrames({ curve, slots, photos, tier }: Props) {
 
   // Gold borders and ivory mats: two instanced draws for every frame, decor included.
   const borders = useRef<InstancedMesh>(null);
+  const rims = useRef<(Mesh | null)[]>([]);
+  // Hover outline: a thin gold band just outside the gilt border.
+  const rimGeos = useMemo(
+    () =>
+      hung.map((f) => {
+        const iw = f.w / 2 + BORDER;
+        const ih = f.h / 2 + BORDER;
+        const ow = iw + RIM;
+        const oh = ih + RIM;
+        const shape = new Shape()
+          .moveTo(-ow, -oh)
+          .lineTo(ow, -oh)
+          .lineTo(ow, oh)
+          .lineTo(-ow, oh)
+          .closePath();
+        shape.holes.push(
+          new Path()
+            .moveTo(-iw, -ih)
+            .lineTo(-iw, ih)
+            .lineTo(iw, ih)
+            .lineTo(iw, -ih)
+            .closePath(),
+        );
+        return new ShapeGeometry(shape);
+      }),
+    [hung],
+  );
+  useEffect(() => () => rimGeos.forEach((g) => g.dispose()), [rimGeos]);
   const mats = useRef<InstancedMesh>(null);
   const shared = useMemo(
     () => ({
@@ -267,6 +299,18 @@ export function GalleryFrames({ curve, slots, photos, tier }: Props) {
       return;
     }
 
+    rims.current.forEach((rim, k) => {
+      if (!rim) return;
+      const m = rim.material as MeshBasicMaterial;
+      m.opacity = damp(
+        m.opacity,
+        galleryState.hovered === k && inspectWeight() === 0 ? 0.9 : 0,
+        12,
+        delta,
+      );
+      rim.visible = m.opacity > 0.01;
+    });
+
     since.current += delta;
     if (since.current >= RESIDENCY_EVERY) {
       since.current = 0;
@@ -310,17 +354,17 @@ export function GalleryFrames({ curve, slots, photos, tier }: Props) {
     if (inspectWeight() > 0) return;
     e.stopPropagation();
     galleryState.hovered = k;
-    document.body.style.cursor = CURSOR_POINTER;
+    setLoveHover(true);
   };
   const out = (k: number) => () => {
     if (galleryState.hovered === k) galleryState.hovered = -1;
-    document.body.style.cursor = '';
+    setLoveHover(false);
   };
   const click = (k: number) => (e: ThreeEvent<MouseEvent>) => {
     if (!galleryState.active || inspectWeight() > 0) return;
     e.stopPropagation();
     galleryState.hovered = -1;
-    document.body.style.cursor = '';
+    setLoveHover(false);
     sendGallery({ type: 'open', index: k });
   };
 
@@ -351,7 +395,26 @@ export function GalleryFrames({ curve, slots, photos, tier }: Props) {
             </mesh>
           );
         const k = order.indexOf(f.slot);
-        return (
+        return [
+          <mesh
+            key={`rim-${i}`}
+            ref={(el) => {
+              rims.current[k] = el;
+            }}
+            visible={false}
+            position={f.center.clone().addScaledVector(f.facing, 0.035)}
+            rotation={[0, f.yaw, 0]}
+            geometry={rimGeos[i]}
+            raycast={() => null}
+          >
+            <meshBasicMaterial
+              color="#f3d58a"
+              transparent
+              opacity={0}
+              depthWrite={false}
+              toneMapped={false}
+            />
+          </mesh>,
           <mesh
             key={i}
             ref={(el) => {
@@ -365,8 +428,8 @@ export function GalleryFrames({ curve, slots, photos, tier }: Props) {
             onClick={click(k)}
           >
             <planeGeometry args={[f.w, f.h]} />
-          </mesh>
-        );
+          </mesh>,
+        ];
       })}
     </>
   );

@@ -1,11 +1,13 @@
 // Romance Additions F5 / ADR-0033. Pure: no Web Audio here, so it can be tested with synthetic frames.
 // Thresholds are defaults, pending real-device tuning (debug panel "Mic test").
 export const BLOW_THRESHOLDS = {
-  minRms: 0.05, // absolute floor for "loud"
+  minRms: 0.015, // absolute floor for "loud" (low enough for a single Bluetooth earbud mic)
   baselineFactor: 3, // loud = rms above baseline × this
   lowRatio: 0.5, // share of 0–4 kHz energy below LOW_HZ
   flatness: 0.25, // spectral flatness of the low band (breath ≈ 0.5, voiced speech ≪ 0.2)
   gain: 6, // rms over baseline → intensity
+  burstFactor: 6, // a sharp jump this far above baseline relaxes flatness (earbud noise suppression)
+  burstFlatness: 0.15,
   riseMs: 600, // full intensity fills blow in this long
   decayMs: 900, // blow empties in this long when she stops
 };
@@ -60,9 +62,20 @@ export function updateBlow(
   t = BLOW_THRESHOLDS,
 ): BlowState {
   const loud = rms > Math.max(t.minRms, s.baseline * t.baselineFactor);
-  const breathy = lowRatio > t.lowRatio && flatness > t.flatness;
+  const ratio = rms / Math.max(s.baseline, 1e-3);
+  const minFlat = ratio > t.burstFactor ? t.burstFlatness : t.flatness;
+  const breathy = lowRatio > t.lowRatio && flatness > minFlat;
+  // Absolute or relative rise, whichever is stronger, so quiet mics still fill the blow.
   const intensity =
-    loud && breathy ? Math.min(1, (rms - s.baseline) * t.gain) : 0;
+    loud && breathy
+      ? Math.min(
+          1,
+          Math.max(
+            (rms - s.baseline) * t.gain,
+            (ratio - t.baselineFactor) / t.burstFactor,
+          ),
+        )
+      : 0;
   const blow = Math.min(
     1,
     Math.max(

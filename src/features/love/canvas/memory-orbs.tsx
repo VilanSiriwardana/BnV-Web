@@ -27,7 +27,7 @@ import {
 } from './orb-shaders';
 import { projectRadius, projectToScreen } from './projection';
 import { readTokenColors } from './token-colors';
-import { CURSOR_POINTER } from '../ui/cursor-svgs';
+import { setLoveHover } from '../ui/cursor-svgs';
 
 const SHELL_R = 0.8;
 const HIT_R = 1.1; // larger than the shell: ≥ 44 px projected whenever an orb is near
@@ -102,7 +102,7 @@ function Orbs({ items, textures }: { items: Memory[]; textures: Texture[] }) {
       memoriesState.screen = [];
       heart.lean.x = 0;
       heart.lean.y = 0;
-      document.body.style.cursor = '';
+      setLoveHover(false);
     },
     [materials, textures],
   );
@@ -158,11 +158,11 @@ function Orbs({ items, textures }: { items: Memory[]; textures: Texture[] }) {
     if (!memoriesState.active || e.pointerType !== 'mouse') return;
     e.stopPropagation();
     memoriesState.hovered = i;
-    document.body.style.cursor = CURSOR_POINTER;
+    setLoveHover(true);
   };
   const out = (i: number) => () => {
     if (memoriesState.hovered === i) memoriesState.hovered = -1;
-    document.body.style.cursor = '';
+    setLoveHover(false);
   };
   const click = (i: number) => (e: ThreeEvent<MouseEvent>) => {
     if (!memoriesState.active || !groups.current[i]?.visible) return;

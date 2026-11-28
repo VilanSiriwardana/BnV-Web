@@ -25,7 +25,7 @@ import {
 } from 'three';
 
 import { createRibbon, drapeBand, smooth, updateRibbon } from './gift-ribbon';
-import { registerGiftStage } from './gift-stage';
+import { markGiftPainted, registerGiftStage } from './gift-stage';
 import { sharedGiftMaps } from './gift-textures';
 import { readTokenColors } from './token-colors';
 
@@ -432,15 +432,30 @@ export default function GiftCanvas({
   );
 }
 
-export function GiftView({
-  track,
-  ...props
-}: Props & { track: RefObject<HTMLElement | null> }) {
+// drei's View (outside a Canvas) tracks its own div, not `track`; that div must fill the button,
+// or the gift renders into a 0×0 scissor.
+export function GiftView(props: Props) {
   return (
-    <View track={track as RefObject<HTMLElement>}>
+    <View className="pointer-events-none absolute inset-0">
       <GiftScene {...props} />
+      <PaintProbe />
     </View>
   );
+}
+
+function PaintProbe() {
+  const invalidate = useThree((s) => s.invalidate);
+  const done = useRef(false);
+  useEffect(() => {
+    invalidate();
+  }, [invalidate]);
+  useFrame(() => {
+    if (done.current) return;
+    done.current = true;
+    markGiftPainted();
+    invalidate();
+  });
+  return null;
 }
 
 function GiftScene(props: Props) {
@@ -459,7 +474,7 @@ function GiftScene(props: Props) {
         intensity={0.6}
         color="#e9d3a4"
       />
-      <Environment resolution={64} frames={1}>
+      <Environment resolution={64} frames={2}>
         <Lightformer
           intensity={2.2}
           position={[0, 3, 2]}
@@ -495,7 +510,7 @@ function GiftScene(props: Props) {
         scale={3.2}
         blur={2.6}
         far={1.6}
-        frames={1}
+        frames={2}
         color="#000000"
       />
     </>

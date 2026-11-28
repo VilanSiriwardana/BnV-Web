@@ -102,7 +102,12 @@ function petalsOut(duration = 1.1) {
 
 // Blueprint 065: petals only arrive with a burst out of the heart.
 function petalsIn() {
-  if (heart.petalRelease > 0.01 && heart.petalGather < 0.99) {
+  // Only petals still mostly out drift back; anything largely gathered or absorbed bursts anew.
+  if (
+    heart.petalRelease > 0.01 &&
+    heart.petalGather < 0.35 &&
+    heart.petalAbsorb < 0.5
+  ) {
     gsap.to(heart, { petalGather: 0, duration: 0.6, overwrite: 'auto' });
     return;
   }
@@ -158,12 +163,6 @@ function build(event: HeartEvent, opts: PlayOptions, tl: gsap.core.Timeline) {
       case 'reform':
       case 'reasonFront':
         return;
-      case 'skyHeartIn': {
-        const to = poseFor('starlight', isMobileViewport());
-        tl.set(heart.ndc, { x: to.x, y: to.y }).set(heart, { scale: to.scale });
-        flash(tl, 0.4);
-        return;
-      }
       case 'candleOut':
         tl.set(candle, { out: 1, blow: 0 }).set(heart, { star: 1 });
         tl.to(heart, { starHold: 0, duration: 0.3 });

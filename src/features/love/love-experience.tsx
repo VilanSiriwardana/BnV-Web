@@ -208,7 +208,7 @@ function LoveStory({ site }: { site: LoveSiteConfig }) {
           items={site.reasons ?? []}
         />
         <Wish
-          name={name}
+          name={site.copy.wishName ?? name}
           prompt={site.copy.wishPrompt}
           done={site.copy.wishDone}
           candleMode={candleMode}

@@ -5,7 +5,11 @@ import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 import { cn } from '@/lib/utils/cn';
 
-import { requestGiftFrame, useGiftStageReady } from '../canvas/gift-stage';
+import {
+  requestGiftFrame,
+  useGiftPainted,
+  useGiftStageReady,
+} from '../canvas/gift-stage';
 import { director } from '../engine/heart-director';
 import { useQuiet } from '../engine/use-quiet';
 import { useHold } from '../hooks/use-hold';
@@ -52,6 +56,8 @@ export function GiftBox({
   const quiet = useQuiet();
   const ready = useGiftStageReady();
   const live = three && ready;
+  const painted = useGiftPainted();
+  const shown = live && painted;
   const progress = useRef({ value: opened ? 1 : 0 });
   const intro = useRef({ value: quiet ? 1 : 0 });
   const button = useRef<HTMLButtonElement>(null);
@@ -80,15 +86,15 @@ export function GiftBox({
 
   // Blueprint 086: wait for the 3D gift (at most 1.2 s) so the drop-in is never half over.
   useEffect(() => {
-    if (!seen || !three || live) return;
+    if (!seen || !three || shown) return;
     const id = window.setTimeout(() => setWaited(true), 1200);
     return () => window.clearTimeout(id);
-  }, [seen, three, live]);
+  }, [seen, three, shown]);
 
   useEffect(() => {
     const el = button.current;
     if (!el || quiet || !seen || introStarted.current) return;
-    if (three && !live && !waited) return;
+    if (three && !shown && !waited) return;
     introStarted.current = true;
     {
       // The 3D gift drops in and settles (its bow wobbles) while the button fades up.
@@ -109,14 +115,14 @@ export function GiftBox({
         clearProps: 'transform,opacity,visibility',
       });
     }
-  }, [quiet, index, seen, three, live, waited]);
+  }, [quiet, index, seen, three, shown, waited]);
 
-  // The flat gift stays until the shared Canvas is ready, then hands over.
+  // The flat gift stays until a 3D gift has actually rendered, then hands over.
   useEffect(() => {
     if (svg.current)
-      gsap.to(svg.current, { autoAlpha: live ? 0 : 1, duration: 0.4 });
+      gsap.to(svg.current, { autoAlpha: shown ? 0 : 1, duration: 0.4 });
     requestGiftFrame();
-  }, [live]);
+  }, [shown]);
   const card = useRef<HTMLDivElement>(null);
   const tl = useRef<gsap.core.Timeline | null>(null);
   const justOpened = useRef(false);
@@ -310,14 +316,7 @@ export function GiftBox({
             className="pointer-events-none absolute bottom-[2%] left-1/2 h-3 w-3/4 -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse,color-mix(in_oklab,var(--gold)_30%,black)_0%,transparent_70%)] opacity-60"
           />
         )}
-        {live && (
-          <GiftView
-            track={button}
-            progress={progress}
-            intro={intro}
-            sealed={sealed}
-          />
-        )}
+        {live && <GiftView progress={progress} intro={intro} sealed={sealed} />}
         <svg
           ref={svg}
           aria-hidden

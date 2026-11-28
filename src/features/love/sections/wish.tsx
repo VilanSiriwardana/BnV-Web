@@ -185,12 +185,15 @@ export function Wish({
   };
 
   const busy = phase !== 'idle';
+  const heading = (
+    <h2 id="wish-title" className={cn(sectionTitle, !quiet && 'mb-0')}>
+      {prompt}, <span className="text-primary">{name}</span>.
+    </h2>
+  );
 
   return (
     <LoveSection id="wish" depth={1} stage="200vh" className="bg-surface">
-      <h2 id="wish-title" className={sectionTitle}>
-        {prompt}, <span className="text-primary">{name}</span>.
-      </h2>
+      {quiet && heading}
       <div
         ref={sectionRef}
         data-wish-candle={snuff ? '' : undefined}
@@ -198,16 +201,22 @@ export function Wish({
           'flex flex-col items-center',
           quiet
             ? 'mt-10'
-            : 'pointer-events-none absolute inset-0 justify-start gap-8 pt-[14svh]',
+            : 'pointer-events-none absolute inset-0 justify-start',
         )}
       >
+        {/* Heading fills the space above the ring so the ring centre stays on WISH_STAR_NDC (41svh). */}
+        {!quiet && (
+          <div className="flex h-[calc(41svh-min(31vw,9rem,20svh))] w-full items-end justify-center px-4 pb-4">
+            {heading}
+          </div>
+        )}
         {/* The whole medallion is the hold target; its centre stays clear so the 3D star shows. */}
         <button
           type="button"
           {...handlers}
           disabled={busy}
           aria-describedby={`${fieldId}-hint`}
-          className="focus-ring pointer-events-auto relative grid size-[min(62vw,18rem)] touch-none place-items-center rounded-full select-none disabled:cursor-default"
+          className="focus-ring pointer-events-auto relative grid size-[min(62vw,18rem,40svh)] touch-none place-items-center rounded-full select-none disabled:cursor-default"
         >
           <span
             aria-hidden
@@ -284,15 +293,17 @@ export function Wish({
           <span className="sr-only">Make a wish</span>
         </button>
         {/* Blueprint 062: grouped controls under the ring */}
-        <div className="pointer-events-auto flex flex-col items-center gap-3">
+        <div
+          className={cn(
+            'pointer-events-auto flex flex-col items-center gap-3',
+            !quiet && 'mt-8',
+          )}
+        >
           <p
             ref={pill}
             id={`${fieldId}-hint`}
             className="group text-label border-gold/40 bg-surface flex items-center gap-2 rounded-full border px-4 py-1.5 font-sans"
           >
-            <span aria-hidden className="text-gold-text">
-              ☝
-            </span>
             {quiet ? (
               candleMode ? (
                 'Tap the candle'

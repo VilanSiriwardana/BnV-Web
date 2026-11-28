@@ -102,7 +102,7 @@ export function Letter({ title, letter }: Props) {
     contextSafe(() => {
       gsap.killTweensOf('[data-scroll]');
       gsap
-        .timeline({ onComplete: () => setOpen(true) })
+        .timeline()
         .to(
           '[data-seal-half="left"]',
           { x: -12, rotate: -14, autoAlpha: 0, duration: 0.35 },
@@ -115,6 +115,8 @@ export function Letter({ title, letter }: Props) {
         )
         .call(() => void director.play('sealBreak'), [], 0)
         .set('[data-letter-card]', { autoAlpha: 1 }, 0.3)
+        // Drop the seal-hole mask as the rods part, so they never show notched.
+        .call(() => setOpen(true), [], 0.35)
         .to('[data-rod]', { y: 0, duration: 1.6, ease: 'power2.inOut' }, 0.35)
         .to(
           '[data-letter-card]',
@@ -125,7 +127,7 @@ export function Letter({ title, letter }: Props) {
           },
           0.35,
         )
-        .add(writeLetter(root.current, card.current), 1.6);
+        .add(writeLetter(root.current), 1.6);
     })();
   }, [quiet, contextSafe]);
 
@@ -157,7 +159,10 @@ export function Letter({ title, letter }: Props) {
 
   const { handlers } = useHold({
     duration: HOLD_MS,
-    onProgress: () => {},
+    onProgress: (p) =>
+      root.current
+        ?.querySelector<HTMLElement>('[data-seal]')
+        ?.style.setProperty('--hold', String(p)),
     onComplete: unlock,
     completeOnClick: quiet,
   });
@@ -306,6 +311,17 @@ export function Letter({ title, letter }: Props) {
                     aria-hidden
                     className="border-gold absolute inset-0 rounded-full border-3 [clip-path:inset(0_0_0_50%)]"
                   />
+                  <span
+                    aria-hidden
+                    className="absolute -inset-1.5 rounded-full [background:conic-gradient(var(--gold)_calc(var(--hold,0)*360deg),transparent_0)] [mask:radial-gradient(farthest-side,transparent_calc(100%-3px),black_calc(100%-2px))] motion-reduce:hidden"
+                  />
+                  <span
+                    data-seal-half="left"
+                    aria-hidden
+                    className="text-gold-text absolute inset-0 grid place-items-center px-3 font-serif text-[0.7rem] leading-tight tracking-[0.18em] uppercase [clip-path:none] [text-shadow:0_1px_6px_var(--background)]"
+                  >
+                    Hold to open
+                  </span>
                   <span className="sr-only">Open the letter</span>
                 </button>
               )}
@@ -317,7 +333,7 @@ export function Letter({ title, letter }: Props) {
           <div className="absolute inset-x-4 top-[calc(50%+6rem)] z-10 mx-auto flex max-w-sm flex-col items-center">
             {!letter.passphrase && (
               <p id={`${passId}-hint`} className={labelText}>
-                Hold the seal, or keep scrolling.
+                Or keep scrolling.
               </p>
             )}
             {letter.passphrase && (
@@ -359,7 +375,7 @@ export function Letter({ title, letter }: Props) {
 
 // Blueprint 062: each line is inked left to right while the quill rides the edge.
 // Positions are measured relative to [data-letter-sheet] via getBoundingClientRect.
-function writeLetter(scope: HTMLElement | null, card: HTMLElement | null) {
+function writeLetter(scope: HTMLElement | null) {
   const tl = gsap.timeline();
   if (!scope) return tl;
   const quill = scope.querySelector<HTMLElement>('[data-letter-quill]');
@@ -379,18 +395,6 @@ function writeLetter(scope: HTMLElement | null, card: HTMLElement | null) {
       y: 0,
     }),
   );
-  const follow = (line: HTMLElement) => {
-    const c = card;
-    if (!c) return;
-    const over =
-      line.getBoundingClientRect().bottom - c.getBoundingClientRect().bottom;
-    if (over > -48)
-      gsap.to(c, {
-        scrollTop: c.scrollTop + over + c.clientHeight * 0.35,
-        duration: 0.5,
-        ease: 'power2.out',
-      });
-  };
   // Measure against the quill's own container (it scrolls with the card); the nib is bottom-left.
   const pos = (line: HTMLElement) => {
     const r = line.getBoundingClientRect();
@@ -422,7 +426,6 @@ function writeLetter(scope: HTMLElement | null, card: HTMLElement | null) {
         let p = { x0: 0, x1: 0, y: 0 };
         const glyphs = Math.max(1, line.textContent?.length ?? 1);
         tl.call(() => {
-          follow(line);
           p = pos(line);
         });
         if (quill)

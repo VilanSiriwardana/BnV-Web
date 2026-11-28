@@ -1228,3 +1228,18 @@ Implemented M28–M33 in the order M28 → M32 → M29 → M31 → M30 → M33:
 - `scripts/prepare-dance-video.mjs`: opening (source frames 1–32, rise + hand-take) interpolated 4× with ffmpeg `minterpolate` before RVM matting; manifest gains `warp` (opening gets 35% of scroll) and `dip` is now stored in scroll space. 121 → 210 frames; desktop 7.2 MB, mobile 4.3 MB.
 - `dance-reel-math.ts`: `frameFloat`, `warpProgress` (identity without `warp`). `dance-reel-player.ts`: crossfades neighbouring frames, falls back to nearest frame.
 - Dev setup: installed ffmpeg (winget Gyan.FFmpeg) and `private/matte-venv` (Python 3.13, torch CPU).
+
+## 2026-11-28: Love Site polish batch (letter, gifts, reasons, wish, cursor, petals)
+
+- Letter: seal-hole mask drops as the rods part (no notched rods); no auto-scroll while inking; visible "Hold to open" seal with hold-progress ring.
+- Gifts: SVG fallback stays until a gift View paints (`markGiftPainted`/`useGiftPainted` in `canvas/gift-stage.ts`); Views invalidate on mount.
+- Reasons: `BOOK_LEAD` (0.12) cover dwell, stage 250vh → 300vh; test updated.
+- Wish: heading laid out above the ring (ring centred on `WISH_STAR_NDC`), "Make a wish, Baby." via `copy.wishName`, ☝ removed, new blow hint; blow detector relative/burst thresholds plus one auto-gain mic retry for single-earbud mics.
+- Cursor: canvas hovers use `setLoveHover` (`[data-love-root][data-hover]`); gold hover rim on gallery frames.
+- Petals re-burst from the heart unless still mostly out; small-heart mini-hearts scaled up (big-heart burst unchanged).
+
+## 2026-11-28: Love Site polish batch 2
+
+- Gifts root cause: drei `View` (outside a Canvas) tracks its own div, not the `track` prop; `GiftView` now gives it `absolute inset-0` so it fills the gift button.
+- Reasons: `BOOK_LEAD` 0.3, stage 360vh. Wish: `buildWish` shares `sync()`, wider trigger, re-syncs candle visibility on refresh/creation.
+- Gallery: welcome scrub starts at 45% door travel; "Our Gallery" engraved on the arch face (z 0.136) behind the crest.

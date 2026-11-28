@@ -5,12 +5,13 @@ import { analyseFrame, type BlowFeatures } from './blow-detector';
 // destination (no feedback). Callers must call stop() on every exit path.
 export type MicInput = { read: () => BlowFeatures; stop: () => void };
 
-export async function openMic(): Promise<MicInput> {
+export async function openMic({ boost = false } = {}): Promise<MicInput> {
   const stream = await navigator.mediaDevices.getUserMedia({
     audio: {
       echoCancellation: false,
       noiseSuppression: false,
-      autoGainControl: false,
+      // Retry with AGC for quiet mics (e.g. a single Bluetooth earbud in headset mode).
+      autoGainControl: boost,
     },
   });
   const shared = getAudioContext();
