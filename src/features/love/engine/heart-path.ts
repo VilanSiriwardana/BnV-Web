@@ -132,13 +132,6 @@ export const WISH_REST = { y: -0.2, scale: 0.35 };
 export const WISH_TOP = { y: 0.13, scale: 0.5 };
 export const WISH_BLOW_TOP = { y: 0.03, scale: 0.42 };
 
-// Our sky (F3): the heart waits low while she connects the stars, then rises into the shape
-// (HEART_PATH.starlight, via skyHeartIn).
-export const SKY_WAIT = {
-  desktop: { x: 0, y: -0.75, scale: 0.2 },
-  mobile: { x: 0, y: -0.8, scale: 0.18 },
-};
-
 // Live viewport (world units at the heart's depth) → world position.
 export function ndcToWorld(
   ndc: { x: number; y: number },

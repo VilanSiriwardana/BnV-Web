@@ -1243,3 +1243,22 @@ Implemented M28–M33 in the order M28 → M32 → M29 → M31 → M30 → M33:
 - Gifts root cause: drei `View` (outside a Canvas) tracks its own div, not the `track` prop; `GiftView` now gives it `absolute inset-0` so it fills the gift button.
 - Reasons: `BOOK_LEAD` 0.3, stage 360vh. Wish: `buildWish` shares `sync()`, wider trigger, re-syncs candle visibility on refresh/creation.
 - Gallery: welcome scrub starts at 45% door travel; "Our Gallery" engraved on the arch face (z 0.136) behind the crest.
+
+## 2026-11-28: Love Site F10 Birthday Range (blueprint 090), replaces F3 Our sky
+
+- Removed F3: `ui/sky-constellation.tsx`, `engine/sky-layout.ts` (+test), `SKY_WAIT`, `SKY_COMPLETE_EVENT`, the `skyHeartIn` director event, and the `skyHint`/`skyDone`/`skyReveal` copy. `buildStarlight` now scrubs the heart to the `starlight` pose and fades in `[data-range-launch]`; stage 320vh → 150vh.
+- Added: `engine/range-state.ts` (+test), `engine/range-input.ts`, `canvas/{range-scene,balloons,word-dust}.tsx`, `canvas/word-dust-shaders.ts`, `ui/{range-overlay,range-hud,kill-feed,word-banner,night-sky}.tsx`, `sections/range-calm.tsx`.
+- Extended: `config` (`game`, `copy.rangeTitle`/`rangeHint` + tests), `tiers.ts` (`wordDust`, `rangeSway` + test), `session.rangeDone`, `persist.ts` (`readRangeStats`/`writeRangeStats` + test), `chime.ts` (`playPop`, `playStreak`), `text-points.ts` (`hashSeed`, `wordWidth`, `prepareWordPoints` + test).
+- Decisions (user): replace F3 entirely; stage about 150vh; delete `skyHeartIn` (boss pop uses `pulse`); the banner may hold up to 15 words plus the boss word.
+- Checks: lint and vitest (192) pass; tsc is clean for this change. `next build` stopped on a corrupted generated `.next/dev/types/routes.d.ts` (dev server artefact) plus an existing TS2352 in `engine/dance-reel-player.ts`. Manual and device QA are still pending.
+
+## 2026-11-29: Love Site F10 Birthday Range follow-ups (blueprint 091)
+
+- Calm-after-game root cause: `range-scene.tsx` added `webglcontextlost` in `onCreated` and never removed it; R3F's `forceContextLoss()` on unmount then fired `onFallback`. The listener now lives in a `Range` effect with cleanup.
+- `range-overlay.tsx`: new `menu` stage (hint, best score, how to play, Play / Exit); words are sampled after Play; Replay builds a new `RangeState` and returns to the countdown; Exit saves stats and scrolls to the gallery. `playShot` on every shot, `playFanfare` on the boss pop.
+- `range-scene.tsx`: the blaster `lookAt`s a point 10 units down the aim ray; muzzle shards come from the barrel tip. `balloons.tsx`: speed `(1.4 + 0.12 × streak) × (touch ? 0.8 : 1)`, sideways drift with bounce at |x| 4, hitbox 1.0×.
+- `chime.ts`: shared `playBurst` helper behind `playPop` (louder, brighter) and new `playShot`; `playRun` behind `playStreak` and new `playFanfare`.
+- `word-banner.tsx`: optional `onReplay` and `continueLabel`. `starlight.tsx`: line and launcher positioned against the sticky stage (`inset-x-0 mx-auto`; the old `left-1/2 -translate-x-1/2` was also overwritten by the GSAP `y` fade); Calm/fallback keep natural flow.
+- Config (user decisions): boss `LEGENDARY QUEEN`; regular `LEGENDARY` → `FLAWLESS` (removed from spares); test allows boss ≤ 16 characters.
+- Auto-prompt (user request): `buildStarlight` dispatches `RANGE_PROMPT_EVENT` (`session.ts`) on `#starlight` when the launcher fades in; `starlight.tsx` opens the overlay menu once per visit (not after `rangeDone`, not in Calm; site Replay re-arms it) and snaps back to the stage after a fast flick. Lenis stays stopped until Play or Exit.
+- Checks: eslint clean, vitest 155/155 for `src/features/love`; typecheck shows only the existing `PageProps` (excluded next-env) and `dance-reel-player.ts` TS2352. Manual QA pending.

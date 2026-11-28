@@ -463,12 +463,15 @@ Positions are converted to world units with the live viewport at the heart's dep
 
 **Intent:** a breath between the story and the celebration.
 
-**As built** (`sections/starlight.tsx`, `buildStarlight`):
+**As built** (`sections/starlight.tsx`, `buildStarlight`; F10 Birthday Range, blueprint 090):
 
-- 100 vh at `depth` 1. A DOM lavender and gold aurora (drifting over 18 s) and 40 deterministic stars (a third gold, twinkle 3.2 s).
-- Scrubbed from `top 80%` to `bottom 20%`: heart rises from the Memories pose (0, −0.55) s0.3 to (0, 0.15) s0.6 (mobile (0, 0.5) s0.5); petals fade out over the first half.
-- Triggered: `glowUp` at 35 % (rearms below 30 %); `shine` at 50 % (rearms below 40 %).
-- One line (`copy.starlightLine`, gold-text italic) fades in from 40 %.
+- 150 vh sticky stage at `depth` 1. The aurora and 40 deterministic stars now live in `ui/night-sky.tsx` (shared with the range overlay).
+- Scrubbed from `top bottom` to `top top`: the heart moves from the Timeline pose to the `starlight` pose ((0, 0.04) s0.42; mobile s0.32).
+- `copy.starlightLine` fades in at the start of the stage, near the top; the `[data-range-launch]` block (`copy.rangeTitle`, **Play**) fades in at 20 %, below the heart (blueprint 091).
+- On first arrival (launcher fade-in, once per visit, not in Calm) the menu opens by itself and scroll stays stopped until **Play** or **Exit**; after Exit she scrolls on freely.
+- **Play** opens the full-screen Birthday Range overlay on a menu (`copy.rangeHint`, best score, how to play, Play / Exit); after the boss she can Replay or Exit to the gallery (see Romance Additions F10). Calm, the static tier, WebGL loss, or words not ready in 2 s render `sections/range-calm.tsx` inline instead.
+- No `config.game`: aurora and line only.
+- F3 "Our sky" (constellation, `skyHeartIn`, `SKY_WAIT`, `SKY_COMPLETE_EVENT`) was removed.
 
 **Removed:** `--dawn` crossover, sunrise gradient, `skinSwap`, the text-free 20–75 % window (no longer needed: there is no mid-tone background).
 

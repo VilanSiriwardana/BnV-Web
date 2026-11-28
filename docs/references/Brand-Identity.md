@@ -916,6 +916,8 @@ Animation should make the brand feel cinematic and polished, not distracting.
 
 When `prefers-reduced-motion: reduce` is set, remove movement (slides, scale, parallax) and keep only short opacity fades.
 
+Exception (Love Site only, blueprint 090): the Birthday Range word dust runs 2.0 s (burst 180 ms, hold to 1.2 s, crumble). It is a 3D game effect, not a UI transition, so the 400 ms ceiling does not apply; the Calm range uses 300 ms opacity fades instead.
+
 ## 26. Imagery Direction
 
 Photography should feel:

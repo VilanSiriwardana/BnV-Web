@@ -6,12 +6,14 @@ describe('resetSession', () => {
   it('clears per-pass flags and arms the hero replay', () => {
     session.wishDone = true;
     session.finalePlayed = true;
+    session.rangeDone = true;
     resetSession();
     expect(session).toEqual({
       wishDone: false,
       finalePlayed: false,
       replayArmed: true,
       galleryUnlocked: false,
+      rangeDone: false,
     });
   });
 

@@ -185,11 +185,11 @@ function LoveStory({ site }: { site: LoveSiteConfig }) {
         <Timeline title={site.copy.timelineTitle} items={site.timeline} />
         <Starlight
           line={site.copy.starlightLine}
-          hint={site.copy.skyHint ?? 'Join the stars, one to the next.'}
-          done={site.copy.skyDone ?? 'It was always a heart.'}
-          reveal={site.copy.skyReveal ?? []}
+          game={site.game}
+          title={site.copy.rangeTitle ?? 'Birthday Range'}
+          hint={site.copy.rangeHint ?? 'Pop them all'}
+          name={name}
           slug={site.slug}
-          memories={site.memories}
         />
         <Gallery
           title={site.copy.galleryTitle}

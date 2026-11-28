@@ -44,9 +44,9 @@ export type LoveSiteConfig = {
     bloomEmphasis?: string;
     reasonsTitle?: string;
     reasonsHint?: string;
-    skyHint?: string;
-    skyDone?: string;
-    skyReveal?: string[];
+    /** F10 Birthday Range launcher (defaults 'Birthday Range' / 'Pop them all'). */
+    rangeTitle?: string;
+    rangeHint?: string;
     blowHint?: string;
     afterglowTitle?: string;
     afterglowIntro?: string;
@@ -80,6 +80,18 @@ export type LoveSiteConfig = {
   };
   music: { src: string; credit: string };
   reasons?: string[];
+  /** F10 Birthday Range (blueprint 090). Absent: Starlight shows only the aurora and line. */
+  game?: {
+    /** Exactly 12, each at most 14 characters; banner order follows this list. */
+    words: string[];
+    /** Bonus words from gold balloons (streak 5+), at most 3 per game. */
+    spareWords?: string[];
+    /** At most 16 characters; not one of `words` or `spareWords`. */
+    bossWord: string;
+    squadName?: string;
+    /** Default 'Happy birthday, {name}.' */
+    finalLine?: string;
+  };
   wish?: { mode?: 'candle' | 'star' };
   finale?: { spell?: { line1?: string; line2?: string } };
   afterglow?: {

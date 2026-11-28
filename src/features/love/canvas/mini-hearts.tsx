@@ -49,7 +49,7 @@ export function heartShape(samples = 32) {
 }
 
 // Blueprint 054: the 3D floating hearts — two full round lobes, a soft cleft and one clean point,
-// built from béziers (the parametric heartPoint curve stays for the particle heart and the sky).
+// built from béziers (the parametric heartPoint curve stays for the particle heart).
 export function softHeartShape() {
   const s = new Shape();
   s.moveTo(0, -0.9);

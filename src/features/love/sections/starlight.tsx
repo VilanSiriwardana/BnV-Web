@@ -1,93 +1,120 @@
 'use client';
 
-import { mulberry32 } from '../canvas/heart-geometry';
+import dynamic from 'next/dynamic';
+import { useEffect, useRef, useState } from 'react';
+
 import type { LoveSiteConfig } from '../config';
+import { useLoveScroll } from '../engine/scroll-engine';
+import { onSessionReset, RANGE_PROMPT_EVENT, session } from '../engine/session';
+import { useTier } from '../engine/tier-provider';
 import { useQuiet } from '../engine/use-quiet';
-import { SkyConstellation } from '../ui/sky-constellation';
-import { LoveSection, proseColumn } from './love-section';
+import { NightSky } from '../ui/night-sky';
+import { labelText, LoveSection, proseColumn } from './love-section';
+import { RangeCalm } from './range-calm';
 
-const SKY_STARS = 8;
-
-// Deterministic star field (same on server and client, no hydration drift).
-const STARS = (() => {
-  const rand = mulberry32(11);
-  return Array.from({ length: 40 }, (_, i) => ({
-    left: `${(rand() * 100).toFixed(2)}%`,
-    top: `${(rand() * 85).toFixed(2)}%`,
-    delay: `${(rand() * 4).toFixed(2)}s`,
-    gold: i % 3 === 0,
-  }));
-})();
+const RangeOverlay = dynamic(() => import('../ui/range-overlay'), {
+  ssr: false,
+});
 
 type Props = {
   line: string;
+  game?: LoveSiteConfig['game'];
+  title: string;
   hint: string;
-  done: string;
-  reveal: string[];
+  name: string;
   slug: string;
-  memories: LoveSiteConfig['memories'];
 };
 
-// All-night theme + Our sky (F3): the line opens the stage under the aurora, then she joins eight
-// memory stars into a heart (story.ts buildStarlight). Calm: the finished constellation and the list.
-export function Starlight({ line, hint, done, reveal, slug, memories }: Props) {
+type Mode = 'idle' | 'overlay' | 'calm';
+
+// All-night theme + Birthday Range (F10, blueprint 090): the line opens the stage under the aurora,
+// then an opt-in launcher. Calm, the static tier or a WebGL failure play the tap version inline.
+export function Starlight({ line, game, title, hint, name, slug }: Props) {
   const quiet = useQuiet();
-  const stars = memories.slice(0, SKY_STARS);
+  const { tier } = useTier();
+  const { scrollTo } = useLoveScroll();
+  const [mode, setMode] = useState<Mode>('idle');
+  // Calm, quiet or fallback: natural flow. Otherwise the line sits above the heart and the
+  // launcher below it, positioned against the sticky stage.
+  const flow = quiet || mode === 'calm';
+  const toGallery = () => requestAnimationFrame(() => scrollTo('#gallery'));
+
+  // First arrival opens the menu (scroll is stopped until Play or Exit); once per visit, so Exit
+  // lets her scroll on. Site Replay re-arms it.
+  const prompted = useRef(false);
+  useEffect(() => {
+    const section = document.getElementById('starlight');
+    if (!section || !game || quiet) return;
+    const prompt = () => {
+      if (prompted.current || session.rangeDone) return;
+      prompted.current = true;
+      // A fast flick may already be past the stage: bring it back under the menu.
+      if (section.getBoundingClientRect().bottom < window.innerHeight)
+        scrollTo(section, { immediate: true, force: true });
+      setMode((m) => (m === 'idle' ? 'overlay' : m));
+    };
+    const offReset = onSessionReset(() => {
+      prompted.current = false;
+    });
+    section.addEventListener(RANGE_PROMPT_EVENT, prompt);
+    return () => {
+      section.removeEventListener(RANGE_PROMPT_EVENT, prompt);
+      offReset();
+    };
+  }, [game, quiet, scrollTo]);
+
   return (
     <LoveSection
       id="starlight"
       depth={1}
-      stage="320vh"
+      stage="150vh"
       className="flex min-h-svh flex-col items-center justify-center"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-      >
-        <div
-          data-love-aurora
-          className="absolute -inset-x-1/4 top-0 h-2/3"
-          style={{
-            background:
-              'radial-gradient(60% 50% at 30% 40%, var(--love-aurora-lav), transparent 70%), radial-gradient(50% 45% at 72% 55%, var(--love-aurora-gold), transparent 70%)',
-          }}
-        />
-        {STARS.map((s, i) => (
-          <span
-            key={i}
-            data-love-star
-            className={`absolute size-0.5 rounded-full ${s.gold ? 'bg-gold' : 'bg-primary'}`}
-            style={{ left: s.left, top: s.top, animationDelay: s.delay }}
-          />
-        ))}
-      </div>
+      <NightSky />
       <h2 id="starlight-title" className="sr-only">
-        Our sky
+        {game ? title : 'Our sky'}
       </h2>
       <p
         data-starlight-line
-        className={`${proseColumn} text-body-lg text-gold-text relative italic ${quiet ? 'mb-8' : 'absolute top-[18svh] left-1/2 -translate-x-1/2'}`}
+        className={`${proseColumn} text-body-lg text-gold-text italic ${flow ? 'relative mb-8' : 'absolute inset-x-0 top-[14svh] mx-auto px-4'}`}
       >
         {line}
       </p>
-      {stars.length >= 3 && (
-        <SkyConstellation
-          stars={stars}
-          hint={hint}
-          done={done}
-          reveal={reveal}
-          slug={slug}
-          quiet={quiet}
-        />
+      {game && (
+        <div
+          data-range-launch
+          className={`grid justify-items-center gap-3 ${flow ? 'relative w-full' : 'absolute inset-x-0 bottom-[7svh] mx-auto'}`}
+        >
+          <h3 className={labelText}>{title}</h3>
+          {flow ? (
+            <RangeCalm game={game} name={name} slug={slug} onDone={toGallery} />
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => setMode('overlay')}
+                className="focus-ring bg-primary text-primary-foreground text-label h-12 min-w-32 rounded-full px-8 font-sans"
+              >
+                Play
+              </button>
+            </>
+          )}
+        </div>
       )}
-      {quiet && (
-        <ol className="mt-8 grid gap-2 text-left font-sans text-sm">
-          {stars.map((m) => (
-            <li key={m.id}>
-              <span className="text-gold-text">{m.date}</span> · {m.title}
-            </li>
-          ))}
-        </ol>
+      {game && mode === 'overlay' && !quiet && (
+        <RangeOverlay
+          game={game}
+          hint={hint}
+          name={name}
+          slug={slug}
+          tier={tier}
+          onClose={() => setMode('idle')}
+          onDone={() => {
+            setMode('idle');
+            toGallery();
+          }}
+          onFallback={() => setMode('calm')}
+        />
       )}
     </LoveSection>
   );

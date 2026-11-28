@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { textToPoints } from './text-points';
+import { hashSeed, textToPoints, wordWidth } from './text-points';
 
 // A 40×20 image with an opaque 20×10 block in the middle.
 function block() {
@@ -45,5 +45,17 @@ describe('textToPoints', () => {
   it('returns zeros for an empty image', () => {
     const pts = textToPoints(new Uint8ClampedArray(16 * 4), 4, 4, 5, 2, 1);
     expect(Array.from(pts).every((v) => v === 0)).toBe(true);
+  });
+});
+
+describe('word helpers', () => {
+  it('hashes words to stable, distinct seeds', () => {
+    expect(hashSeed('MVP')).toBe(hashSeed('MVP'));
+    expect(hashSeed('MVP')).not.toBe(hashSeed('MY DUO'));
+  });
+
+  it('keeps short words narrow and caps long ones', () => {
+    expect(wordWidth('MVP', 4)).toBeLessThan(wordWidth('LEGENDARY', 4));
+    expect(wordWidth('STUNNING LADY', 3)).toBe(3);
   });
 });

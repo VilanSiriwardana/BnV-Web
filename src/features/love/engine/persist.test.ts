@@ -1,6 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { loveKey, readJSON, writeJSON } from './persist';
+import {
+  loveKey,
+  readJSON,
+  readRangeStats,
+  writeJSON,
+  writeRangeStats,
+} from './persist';
 
 function memoryStore() {
   const m = new Map<string, string>();
@@ -41,5 +47,16 @@ describe('persist', () => {
     vi.stubGlobal('localStorage', undefined);
     expect(readJSON('k', 0)).toBe(0);
     expect(() => writeJSON('k', 1)).not.toThrow();
+  });
+
+  it('keeps the best range score and merges medals', () => {
+    vi.stubGlobal('localStorage', memoryStore());
+    expect(readRangeStats('s')).toEqual({ best: 0, medals: [] });
+    writeRangeStats('s', { best: 900, medals: ['Double Pop'] });
+    writeRangeStats('s', { best: 400, medals: ['Double Pop', 'Pop Spree'] });
+    expect(readRangeStats('s')).toEqual({
+      best: 900,
+      medals: ['Double Pop', 'Pop Spree'],
+    });
   });
 });

@@ -16,6 +16,21 @@ describe('love site config', () => {
 
   it('validates optional romance fields', () => {
     if (site.reasons) expect(site.reasons).toHaveLength(12);
+    const game = site.game;
+    if (game) {
+      expect(game.words).toHaveLength(12);
+      game.words.forEach((w) => expect(w.length).toBeLessThanOrEqual(14));
+      expect(new Set(game.words).size).toBe(game.words.length);
+      expect(game.words).not.toContain(game.bossWord);
+      expect(game.bossWord.length).toBeLessThanOrEqual(16);
+      const spares = game.spareWords ?? [];
+      expect(new Set(spares).size).toBe(spares.length);
+      spares.forEach((w) => {
+        expect(game.words).not.toContain(w);
+        expect(w).not.toBe(game.bossWord);
+        expect(w.length).toBeLessThanOrEqual(14);
+      });
+    }
     const gifts = site.afterglow?.gifts;
     if (gifts) {
       expect(gifts.items).toHaveLength(3);

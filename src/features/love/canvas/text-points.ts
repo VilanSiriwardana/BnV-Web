@@ -99,3 +99,46 @@ export function displayFamily() {
     'Georgia, serif'
   );
 }
+
+// Birthday Range (blueprint 090): stable per-word seed (FNV-1a).
+export function hashSeed(text: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+
+// Short words stay narrow instead of stretching to the full width.
+export function wordWidth(word: string, worldWidth: number): number {
+  return Math.min(worldWidth, Math.max(0.6, word.length * 0.32));
+}
+
+const idle = (cb: () => void) => {
+  if (typeof requestIdleCallback === 'function')
+    requestIdleCallback(cb, { timeout: 200 });
+  else setTimeout(cb, 0);
+};
+
+// Browser-only: samples every word after the display font loads, one word per idle slice.
+export async function prepareWordPoints(
+  words: string[],
+  count: number,
+  worldWidth: number,
+): Promise<Map<string, Float32Array>> {
+  await document.fonts.ready;
+  const out = new Map<string, Float32Array>();
+  for (const word of [...new Set(words)]) {
+    await new Promise<void>((resolve) =>
+      idle(() => {
+        out.set(
+          word,
+          sampleText(word, count, wordWidth(word, worldWidth), hashSeed(word)),
+        );
+        resolve();
+      }),
+    );
+  }
+  return out;
+}

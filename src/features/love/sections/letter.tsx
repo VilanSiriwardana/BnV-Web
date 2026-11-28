@@ -47,6 +47,21 @@ const sealHole = (at: string, r: number) => {
   return { maskImage: mask, WebkitMaskImage: mask };
 };
 
+// Clip the parchment to the space between the rods' centres, read from the rods themselves,
+// so the sheet can never be ahead of (or behind) the unrolling rods.
+const syncUnroll = (scope: HTMLElement | null) => {
+  const card = scope?.querySelector<HTMLElement>('[data-letter-card]');
+  const top = scope?.querySelector<HTMLElement>('[data-rod="top"]');
+  const bottom = scope?.querySelector<HTMLElement>('[data-rod="bottom"]');
+  if (!card || !top || !bottom) return;
+  const c = card.getBoundingClientRect();
+  const t = top.getBoundingClientRect();
+  const b = bottom.getBoundingClientRect();
+  const insetTop = Math.max(0, t.top + t.height / 2 - c.top);
+  const insetBottom = Math.max(0, c.bottom - (b.top + b.height / 2));
+  card.style.clipPath = `inset(${insetTop}px 0px ${insetBottom}px 0px)`;
+};
+
 const rod =
   'relative z-10 h-6 rounded-full bg-[linear-gradient(180deg,color-mix(in_oklab,var(--gold)_70%,white),var(--gold)_45%,color-mix(in_oklab,var(--gold)_55%,black))] shadow-[0_6px_18px_-6px_color-mix(in_oklab,var(--gold)_70%,transparent)] before:absolute before:top-1/2 before:-left-3 before:size-5 before:-translate-y-1/2 before:rounded-full before:bg-[var(--gold)] after:absolute after:top-1/2 after:-right-3 after:size-5 after:-translate-y-1/2 after:rounded-full after:bg-[var(--gold)]';
 
@@ -78,6 +93,7 @@ export function Letter({ title, letter }: Props) {
       gsap.set('[data-rod="top"]', { y: half });
       gsap.set('[data-rod="bottom"]', { y: () => -half() });
       gsap.set('[data-letter-card]', { clipPath: 'inset(50% 0% 50% 0%)' });
+      syncUnroll(root.current);
       gsap.to('[data-scroll]', {
         y: -3,
         duration: 3,
@@ -117,13 +133,15 @@ export function Letter({ title, letter }: Props) {
         .set('[data-letter-card]', { autoAlpha: 1 }, 0.3)
         // Drop the seal-hole mask as the rods part, so they never show notched.
         .call(() => setOpen(true), [], 0.35)
-        .to('[data-rod]', { y: 0, duration: 1.6, ease: 'power2.inOut' }, 0.35)
         .to(
-          '[data-letter-card]',
+          '[data-rod]',
           {
-            clipPath: 'inset(0% 0% 0% 0%)',
+            y: 0,
             duration: 1.6,
             ease: 'power2.inOut',
+            onUpdate: () => syncUnroll(root.current),
+            onComplete: () =>
+              gsap.set('[data-letter-card]', { clearProps: 'clipPath' }),
           },
           0.35,
         )

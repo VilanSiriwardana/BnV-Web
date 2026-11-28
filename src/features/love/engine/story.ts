@@ -6,7 +6,7 @@ import { markNear } from './act-state';
 import { launchConfetti } from './confetti-state';
 import { buildFinaleSpell, director } from './heart-director';
 import { replayHeroWeave } from './hero-intro';
-import { LETTER_OPEN_EVENT, session } from './session';
+import { LETTER_OPEN_EVENT, RANGE_PROMPT_EVENT, session } from './session';
 import { poseFor, type SectionId, WISH_REST } from './heart-path';
 import { candle } from './candle-state';
 import { spawnTapHearts } from '../canvas/mini-hearts';
@@ -502,7 +502,10 @@ const buildStarlight: SectionBuilder = (root, mobile) => {
       const showLine = p > 0.02;
       if (showLine !== lineOn) fade(line, (lineOn = showLine));
       const showLaunch = p >= 0.2;
-      if (showLaunch !== launchOn) fade(launch, (launchOn = showLaunch));
+      if (showLaunch !== launchOn) {
+        fade(launch, (launchOn = showLaunch));
+        if (showLaunch) el.dispatchEvent(new Event(RANGE_PROMPT_EVENT));
+      }
     },
   });
 };
