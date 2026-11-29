@@ -175,7 +175,7 @@ function LoveStory({ site }: { site: LoveSiteConfig }) {
       {debug && HeartDebugPanel && <HeartDebugPanel />}
       {debug && GalleryDebugPanel && <GalleryDebugPanel />}
       <main id="love-main">
-        <Hero name={name} sub={site.copy.heroSub} />
+        <Hero name={site.copy.heroName ?? name} sub={site.copy.heroSub} />
         <Bloom
           line={site.copy.bloomLine}
           lines={site.copy.bloomLines}

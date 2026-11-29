@@ -1,7 +1,14 @@
 // Romance Additions F4: story.ts buildReasons writes scroll progress (0..1) and whether the stage is
 // on screen; the ring (ui/reasons-ring.tsx) reads both from its ticker.
 // Blueprint 066: `leaving`/`exit` (px past the pin end) let the closed book scroll away with it.
-export const reasons = { progress: 0, active: false, leaving: false, exit: 0 };
+// enter: 0..1 while the section scrolls up into view, so the book eases in before the pin.
+export const reasons = {
+  progress: 0,
+  active: false,
+  leaving: false,
+  exit: 0,
+  enter: 0,
+};
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 /** Share of the stage the shut cover holds before anything turns, so the book never feels rushed. */

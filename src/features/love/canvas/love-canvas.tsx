@@ -138,9 +138,12 @@ export default function LoveCanvas({
       <ShockRing />
       <Sparks />
       <Arrow />
+      <Suspense fallback={null}>{wishNear && <WishStar />}</Suspense>
+      {/* Mounted (hidden) from Gallery on so its code and shaders are ready before the Wish. */}
       <Suspense fallback={null}>
-        {wishNear && <WishStar />}
-        {wishNear && candleMode && <WishCandle tier={tier} />}
+        {(galleryNear || reasonsNear || wishNear) && candleMode && (
+          <WishCandle tier={tier} />
+        )}
       </Suspense>
       <Confetti tier={tier} />
       {config.bloom !== 'off' && (

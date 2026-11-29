@@ -19,6 +19,8 @@ export type LoveSiteConfig = {
     memoriesHint: string;
     timelineTitle: string;
     galleryTitle: string;
+    /** Hero headline name; default the recipient name. */
+    heroName?: string;
     /** Gate small-caps line; default "Made for you". */
     gateEyebrow?: string;
     /** Gate hold hint; default "Press and hold". */

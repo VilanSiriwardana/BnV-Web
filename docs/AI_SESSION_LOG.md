@@ -1285,3 +1285,9 @@ Implemented M28–M33 in the order M28 → M32 → M29 → M31 → M30 → M33:
 - Afterglow secret room keeps its "secret room" wording (the game is not spoiled); the revealed note (`afterglow.secret`: hidden-hearts paragraphs + gaming paragraphs) ends with a Play button.
 - New `ui/range-launcher.tsx` (extracted from Starlight): Play → `RangeOverlay` menu; Calm/WebGL fallback → `RangeCalm` inline; finishing stays in Afterglow. Calm: closing the note dialog reveals the inline note + launcher.
 - Starlight section removed: `sections/starlight.tsx`, `buildStarlight`, `RANGE_PROMPT_EVENT`, the `starlight` heart pose/petals, `copy.starlightLine`. Gallery heart drift now starts from the timeline pose.
+
+## 2026-11-29: Wish candle load speed + mic blow fix
+
+- `next.config.ts`: the global `Permissions-Policy: microphone=()` was blocking `getUserMedia`, so the mic always fell to "denied". Added a later `/love/:path*` rule with `microphone=(self)` (Next: last matching key wins); shop routes stay blocked.
+- `canvas/wish-candle.tsx`: Physical → Standard materials (no sheen/clearcoat); removed the flame `pointLight` (adding a light recompiled every lit material) in favour of a flickering wax emissive; `gl.compileAsync` warms the cake shaders while hidden.
+- `canvas/love-canvas.tsx`: `WishCandle` mounts (hidden) from Gallery/Reasons near, in its own Suspense separate from `WishStar`.

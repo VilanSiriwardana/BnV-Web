@@ -7,8 +7,9 @@ export const site: LoveSiteConfig = {
   sender: { name: 'Vilan' },
   birthday: '2026-11-29',
   copy: {
-    gateEyebrow: 'Made for you',
+    gateEyebrow: 'A little birthday surprise',
     gateHint: 'Press and hold',
+    heroName: 'Baby',
     heroSub: 'It started with one dance.',
     bloomLine: 'My girl, my stylist, and the prettiest view.',
     memoriesHint: 'Touch a memory.',

@@ -601,6 +601,12 @@ const buildDance: SectionBuilder = (root, mobile, tier) => {
       },
     },
   );
+  ScrollTrigger.create({
+    trigger: el,
+    start: 'top bottom',
+    once: true,
+    onEnter: () => markNear('reasons'),
+  });
   let armed = true;
   ScrollTrigger.create({
     trigger: el,
@@ -636,6 +642,9 @@ const buildReasons: SectionBuilder = (root, mobile) => {
         start: 'top bottom',
         end: 'top top',
         scrub: 0.8,
+        onUpdate: ({ progress }) => {
+          reasons.enter = progress;
+        },
       },
     })
     .fromTo(
@@ -676,6 +685,7 @@ const buildReasons: SectionBuilder = (root, mobile) => {
     reasons.active = false;
     reasons.leaving = false;
     reasons.exit = 0;
+    reasons.enter = 0;
   };
 };
 
