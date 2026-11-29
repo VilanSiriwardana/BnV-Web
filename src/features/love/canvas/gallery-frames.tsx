@@ -157,8 +157,13 @@ export function GalleryFrames({ curve, slots, photos, tier }: Props) {
       o.updateMatrix();
       mats.current?.setMatrixAt(i, o.matrix);
     });
-    if (borders.current) borders.current.instanceMatrix.needsUpdate = true;
-    if (mats.current) mats.current.instanceMatrix.needsUpdate = true;
+    // Recompute bounds: a sphere cached before these matrices were set culls the frames off-screen.
+    for (const m of [borders.current, mats.current]) {
+      if (!m) continue;
+      m.instanceMatrix.needsUpdate = true;
+      m.computeBoundingSphere();
+      m.computeBoundingBox();
+    }
   }, [hung]);
 
   // One basic material per inspectable photo: blur placeholder until its full image is resident.

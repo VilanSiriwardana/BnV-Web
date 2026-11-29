@@ -252,10 +252,10 @@ export const site: LoveSiteConfig = {
   ],
   galleryEnd: {
     src: '/images/prototype/love-portrait-01.webp',
-    alt: 'Us at our best photoshoot, August 2026',
-    width: 1066,
-    height: 1600,
-    blur: 'data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JZgCdMoADJ2NVutuZ9BXUMwAA/rDR0iY5ZP/IdR+tN5xcqqtNIHY/KXpzHkPrSq4Lbu/FTjpQDGN454jJ/Tv6vIVpwZquY6fP3HAgq1KJ3a9VzOAKOHdQCHEdWfzGAwSRnoOn/x0lM+VLU+Qa6gAPccbfRPza+juR1HQQHXvLAytjLfUQpeoG/IiTtelVS8ME2P0bsbhd+QAA',
+    alt: 'Our end-of-gallery photo',
+    width: 1600,
+    height: 1066,
+    blur: 'data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQAgCdASoQAAsAA4BaJZACdAEDH54+yIqwAP7uLY+NQ9l8St1Jk/ubwbYA+sCa6dceVBeNy0PVW4YMytEP5Sm4hnwfFqXlO4yCEKnLeXrhoPnfs3+M10WiH8Nu6s6IXi5DXpLQAAA=',
   },
   gallery: [
     {
@@ -339,8 +339,8 @@ export const site: LoveSiteConfig = {
       src: '/images/prototype/love-gallery-12.webp',
       alt: 'Gallery photo 12',
       width: 1200,
-      height: 800,
-      blur: 'data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQAgCdASoQAAsAA4BaJZACdADdKMACwBAAAP7uLY+NQ9l5HxpTY92Dm2uFPSSMbUKSxH+VgZQVShzNWfhYTYKXotnA4HjUGWvXdrd525N4DLxOkxJ8LTHp3Ix2v4bd1Z0QvFyGvSWgAA==',
+      height: 1600,
+      blur: 'data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAACwBACdASoQABUAPu1iqU2ppaOiMAgBMB2JbAC7MoR4KGAASh8PTXQJwobdTEJAAP6x++U8Gx28u+KrtKKihYYQJyyNQWTl5b07VCeWOSK1f1hV5KrhBIXhvNeDTPJIqZ3cLFB8UU76E/V7tXFsyqJsbR78c0yId1urMzZTL6rgKtnr/C0VncdzwVdwkEgzSJubSLyY9BL6AAAA',
     },
   ],
   letter: {
