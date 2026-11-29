@@ -65,7 +65,13 @@ export function Afterglow({ site, onReplay }: Props) {
           />
         )}
         {room.secret && (
-          <AfterglowSecret slug={site.slug} secret={room.secret} />
+          <AfterglowSecret
+            slug={site.slug}
+            secret={room.secret}
+            game={site.game}
+            hint={site.copy.rangeHint ?? 'Pop them all'}
+            name={site.recipient.name}
+          />
         )}
       </div>
       <div data-reveal className="mt-32 flex flex-col items-center gap-6">

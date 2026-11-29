@@ -6,7 +6,7 @@ import { markNear } from './act-state';
 import { launchConfetti } from './confetti-state';
 import { buildFinaleSpell, director } from './heart-director';
 import { replayHeroWeave } from './hero-intro';
-import { LETTER_OPEN_EVENT, RANGE_PROMPT_EVENT, session } from './session';
+import { LETTER_OPEN_EVENT, session } from './session';
 import { poseFor, type SectionId, WISH_REST } from './heart-path';
 import { candle } from './candle-state';
 import { spawnTapHearts } from '../canvas/mini-hearts';
@@ -328,7 +328,7 @@ const buildTimeline: SectionBuilder = (root, mobile) => {
   const cards = gsap.utils.toArray<HTMLElement>('[data-card]', el);
   const featured = cards.findIndex((c) => c.dataset.featured === 'true');
   const startPose = poseFor('memories', mobile);
-  const endPose = poseFor(mobile ? 'starlight' : 'memories', mobile);
+  const endPose = poseFor(mobile ? 'timeline' : 'memories', mobile);
   const scale = mobile ? 0.26 : 0.3;
   let len = 0;
   let dash = 0;
@@ -455,61 +455,6 @@ const buildTimeline: SectionBuilder = (root, mobile) => {
     },
   });
 };
-// Starlight → Birthday Range (F10, blueprint 090): the aurora and line open the stage, the heart
-// settles into its starlight pose, then the range launcher fades in under the line.
-const buildStarlight: SectionBuilder = (root, mobile) => {
-  const el = root.querySelector<HTMLElement>('#starlight');
-  if (!el) return;
-  baselineOn(el, 'starlight');
-  const from = poseFor('timeline', mobile);
-  const to = poseFor('starlight', mobile);
-  const line = el.querySelector('[data-starlight-line]');
-  const launch = el.querySelector('[data-range-launch]');
-  const scrub = { immediateRender: false, ease: 'none' };
-  let lineOn = false;
-  let launchOn = false;
-  gsap.set([line, launch].filter(Boolean), { autoAlpha: 0 });
-  const fade = (target: Element | null, show: boolean) =>
-    target &&
-    gsap.to(target, {
-      autoAlpha: show ? 1 : 0,
-      y: show ? 0 : 16,
-      duration: 0.5,
-      overwrite: 'auto',
-    });
-
-  gsap
-    .timeline({
-      scrollTrigger: {
-        trigger: el,
-        start: 'top bottom',
-        end: 'top top',
-        scrub: 0.8,
-      },
-    })
-    .fromTo(
-      heart.ndc,
-      { x: from.x, y: from.y },
-      { x: to.x, y: to.y, ...scrub },
-      0,
-    )
-    .fromTo(heart, { scale: 0.3 }, { scale: to.scale, ...scrub }, 0);
-  ScrollTrigger.create({
-    trigger: el,
-    start: 'top 40%',
-    end: 'bottom bottom',
-    onUpdate: ({ progress: p }) => {
-      const showLine = p > 0.02;
-      if (showLine !== lineOn) fade(line, (lineOn = showLine));
-      const showLaunch = p >= 0.2;
-      if (showLaunch !== launchOn) {
-        fade(launch, (launchOn = showLaunch));
-        if (showLaunch) el.dispatchEvent(new Event(RANGE_PROMPT_EVENT));
-      }
-    },
-  });
-};
-
 // Phase 12 (ADR-0035): the heart drifts to its gallery pose, then the sticky stage becomes the
 // corridor walk. Stage progress drives the camera; the gallery owns the camera only while pinned.
 function leaveGallery() {
@@ -522,8 +467,8 @@ const buildGallery: SectionBuilder = (root, mobile) => {
   const el = root.querySelector<HTMLElement>('#gallery');
   if (!el) return;
   baselineOn(el, 'gallery');
-  // Blueprint 073: Gallery follows Starlight again; the heart drifts in as the stage rises.
-  const from = poseFor('starlight', mobile);
+  // The heart drifts in from its timeline pose as the stage rises.
+  const from = poseFor('timeline', mobile);
   const to = poseFor('gallery', mobile);
   const scrub = { immediateRender: false, ease: 'none' };
   gsap
@@ -1003,7 +948,6 @@ const sections = [
   buildBloom,
   buildMemories,
   buildTimeline,
-  buildStarlight,
   buildGallery,
   buildDance,
   buildReasons,

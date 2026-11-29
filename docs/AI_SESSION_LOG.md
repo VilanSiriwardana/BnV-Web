@@ -1279,3 +1279,9 @@ Implemented M28–M33 in the order M28 → M32 → M29 → M31 → M30 → M33:
 - `sections/timeline.tsx`: desktop cards now `md:z-20` (no longer overlapped by later nodes/labels), width `min(26rem, 100% - 2rem)`, titles `hyphens-auto break-normal`.
 - `place()` measures each card: prefers alternating above/below, flips side if it would overflow the stage, then clamps top/left in px inside a 16px margin; re-runs after `document.fonts.ready`. Mobile docking unchanged.
 - `sections/letter.tsx`: in motion mode the title is positioned above the scroll out of flow, so the rolled scroll/seal sits at the vertical centre of the stage/backdrop.
+
+## 2026-11-29: Birthday Range moved into the Afterglow Game Room
+
+- Afterglow secret room keeps its "secret room" wording (the game is not spoiled); the revealed note (`afterglow.secret`: hidden-hearts paragraphs + gaming paragraphs) ends with a Play button.
+- New `ui/range-launcher.tsx` (extracted from Starlight): Play → `RangeOverlay` menu; Calm/WebGL fallback → `RangeCalm` inline; finishing stays in Afterglow. Calm: closing the note dialog reveals the inline note + launcher.
+- Starlight section removed: `sections/starlight.tsx`, `buildStarlight`, `RANGE_PROMPT_EVENT`, the `starlight` heart pose/petals, `copy.starlightLine`. Gallery heart drift now starts from the timeline pose.

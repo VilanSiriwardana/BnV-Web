@@ -11,7 +11,7 @@ const STARS = (() => {
   }));
 })();
 
-// Starlight aurora + stars; shared by the section and the Birthday Range overlay backdrop.
+// Aurora + stars behind the Birthday Range overlay.
 export function NightSky() {
   return (
     <div

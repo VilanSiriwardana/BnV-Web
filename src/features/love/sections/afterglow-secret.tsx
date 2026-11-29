@@ -20,6 +20,7 @@ import { gsap, inkReveal, sparkBurst } from '../ui/afterglow-motion';
 import { focusHiddenHeart } from '../ui/hidden-heart';
 import { HIDDEN_HEART_CLUES } from '../ui/hidden-heart-clues';
 import { NoteDialog } from '../ui/note-dialog';
+import { RangeLauncher } from '../ui/range-launcher';
 import { socketAt, VaultLock } from '../ui/vault-lock';
 import { HeartDivider } from './letter-ornaments';
 import { LovePhoto } from './love-photo';
@@ -39,9 +40,15 @@ const lineLit = (found: readonly string[], i: number) =>
 export function AfterglowSecret({
   slug,
   secret,
+  game,
+  hint,
+  name,
 }: {
   slug: string;
   secret: Secret;
+  game?: LoveSiteConfig['game'];
+  hint: string;
+  name: string;
 }) {
   const quiet = useQuiet();
   const { scrollTo } = useLoveScroll();
@@ -161,6 +168,7 @@ export function AfterglowSecret({
     const el = reveal.current;
     if (!revealed || !el) return;
     el.focus({ preventScroll: true });
+    if (quiet) return;
     const title = el.querySelector('[data-secret-title]');
     const undoTitle = title ? inkReveal(title, { type: 'chars' }) : undefined;
     const undoBody = inkReveal(Array.from(el.querySelectorAll('[data-ink]')), {
@@ -171,7 +179,7 @@ export function AfterglowSecret({
       undoTitle?.();
       undoBody();
     };
-  }, [revealed]);
+  }, [revealed, quiet]);
 
   const openVault = (button: HTMLElement) => {
     if (quiet) {
@@ -265,6 +273,17 @@ export function AfterglowSecret({
                 </p>
               ))}
             </div>
+            {game && (
+              <div className="mt-8 flex justify-center">
+                <RangeLauncher
+                  game={game}
+                  hint={hint}
+                  name={name}
+                  slug={slug}
+                  onDone={() => {}}
+                />
+              </div>
+            )}
             <div className="mt-8">
               <HeartDivider />
             </div>
@@ -374,7 +393,10 @@ export function AfterglowSecret({
       ) : null}
       <NoteDialog
         note={open && unlocked ? secret : null}
-        onClose={() => setOpen(false)}
+        onClose={() => {
+          setOpen(false);
+          setRevealed(true);
+        }}
         returnFocusTo={returnTo}
       />
     </div>

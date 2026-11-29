@@ -22,7 +22,6 @@ import { TierProvider, useTier } from './engine/tier-provider';
 import { useQuiet } from './engine/use-quiet';
 import { Afterglow, AfterglowLink } from './sections/afterglow';
 import { Bloom } from './sections/bloom';
-import { Starlight } from './sections/starlight';
 import { Finale } from './sections/finale';
 import { Dance } from './sections/dance';
 import { Gallery } from './sections/gallery';
@@ -184,14 +183,6 @@ function LoveStory({ site }: { site: LoveSiteConfig }) {
         />
         <Memories hint={site.copy.memoriesHint} memories={site.memories} />
         <Timeline title={site.copy.timelineTitle} items={site.timeline} />
-        <Starlight
-          line={site.copy.starlightLine}
-          game={site.game}
-          title={site.copy.rangeTitle ?? 'Birthday Range'}
-          hint={site.copy.rangeHint ?? 'Pop them all'}
-          name={name}
-          slug={site.slug}
-        />
         <Gallery
           title={site.copy.galleryTitle}
           photos={site.gallery}

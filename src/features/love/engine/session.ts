@@ -10,9 +10,6 @@ export const session = {
 // Dispatched on #letter by story.ts buildLetter when she scrolls on without opening it.
 export const LETTER_OPEN_EVENT = 'love:letter-open';
 
-// Dispatched on #starlight by story.ts buildStarlight each time the range launcher fades in.
-export const RANGE_PROMPT_EVENT = 'love:range-prompt';
-
 const listeners = new Set<() => void>();
 
 export function onSessionReset(fn: () => void) {

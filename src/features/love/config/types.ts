@@ -18,7 +18,6 @@ export type LoveSiteConfig = {
     bloomLine: string;
     memoriesHint: string;
     timelineTitle: string;
-    starlightLine: string;
     galleryTitle: string;
     /** Gate small-caps line; default "Made for you". */
     gateEyebrow?: string;
@@ -80,7 +79,7 @@ export type LoveSiteConfig = {
   };
   music: { src: string; credit: string };
   reasons?: string[];
-  /** F10 Birthday Range (blueprint 090). Absent: Starlight shows only the aurora and line. */
+  /** F10 Birthday Range (blueprint 090). Absent: the secret room shows no Play button. */
   game?: {
     /** Exactly 12, each at most 14 characters; banner order follows this list. */
     words: string[];
