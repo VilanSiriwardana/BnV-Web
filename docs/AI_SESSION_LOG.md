@@ -1278,3 +1278,4 @@ Implemented M28–M33 in the order M28 → M32 → M29 → M31 → M30 → M33:
 
 - `sections/timeline.tsx`: desktop cards now `md:z-20` (no longer overlapped by later nodes/labels), width `min(26rem, 100% - 2rem)`, titles `hyphens-auto break-normal`.
 - `place()` measures each card: prefers alternating above/below, flips side if it would overflow the stage, then clamps top/left in px inside a 16px margin; re-runs after `document.fonts.ready`. Mobile docking unchanged.
+- `sections/letter.tsx`: in motion mode the title is positioned above the scroll out of flow, so the rolled scroll/seal sits at the vertical centre of the stage/backdrop.

@@ -213,7 +213,17 @@ export function Letter({ title, letter }: Props) {
         )}
       >
         {!quiet && <LetterBackdrop />}
-        <h2 id="letter-title" className={cn(sectionTitle, 'relative z-10')}>
+        {/* Motion: the title sits above the scroll out of flow, so the rolled seal is the stage's centre. */}
+        <h2
+          id="letter-title"
+          className={cn(
+            sectionTitle,
+            'z-10',
+            quiet
+              ? 'relative'
+              : 'absolute inset-x-0 bottom-[calc(50%+min(31svh,22rem)+1rem)]',
+          )}
+        >
           {title}
         </h2>
 
@@ -221,7 +231,7 @@ export function Letter({ title, letter }: Props) {
           data-scroll
           className={cn(
             'z-10 mx-auto flex w-full max-w-2xl flex-col',
-            quiet ? 'relative mt-12' : 'relative mt-8 h-[min(62svh,44rem)]',
+            quiet ? 'relative mt-12' : 'relative h-[min(62svh,44rem)]',
           )}
         >
           {!quiet && (

@@ -72,6 +72,26 @@ function burst(
 }
 
 function sprayPetals() {
+  // Petals still out never vanish on a re-spray: the heart absorbs them first, then bursts anew.
+  if (
+    !reduced() &&
+    heart.petalRelease > 0.01 &&
+    heart.petalGather < 0.9 &&
+    heart.petalAbsorb < 0.5
+  ) {
+    gsap.killTweensOf(heart, 'petalGather');
+    gsap.to(heart, {
+      petalGather: 1,
+      duration: 0.35,
+      ease: 'power2.in',
+      onComplete: resetSpray,
+    });
+    return;
+  }
+  resetSpray();
+}
+
+function resetSpray() {
   heart.petalBurstAt.x = heart.ndc.x;
   heart.petalBurstAt.y = heart.ndc.y;
   heart.petalBurstId++;

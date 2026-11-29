@@ -9,7 +9,7 @@ describe('love site config', () => {
     expect(site.timeline).toHaveLength(5);
     expect(site.timeline.filter((t) => t.featured)).toHaveLength(1);
     expect(site.memories.length).toBeGreaterThanOrEqual(6);
-    expect(site.memories.length).toBeLessThanOrEqual(8);
+    expect(site.memories.length).toBeLessThanOrEqual(10);
     expect(site.gallery.length).toBeGreaterThanOrEqual(9);
     expect(site.gallery.length).toBeLessThanOrEqual(12);
   });

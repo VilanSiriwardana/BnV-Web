@@ -245,7 +245,9 @@ export function Petals({ tier }: { tier: Tier }) {
     if (burstId.current !== heart.petalBurstId) {
       burstId.current = heart.petalBurstId;
       burstAge.current = 0;
-      burstEase.current = 0;
+      // Every appearance bursts out of the heart, even when the heart itself does not burst
+      // (petalsIn pulse) or before heart.burst has started moving on this frame.
+      burstEase.current = 1;
       reachScale.current =
         (heart.scale * DEPTH) / Math.max(0.5, heart.cameraZ - heart.depth);
       burstOrigin.current = [
@@ -253,9 +255,6 @@ export function Petals({ tier }: { tier: Tier }) {
         (heart.petalBurstAt.y * s[1]) / 1.3 / 2,
       ];
     } else burstAge.current += delta;
-    // Blueprint 068: latch the burst hearts' eased reach so the reform never pulls petals back.
-    const b = MathUtils.clamp(heart.burst, 0, 1);
-    burstEase.current = Math.max(burstEase.current, 1 - (1 - b) ** 3);
     mesh.visible = heart.petalRelease > 0.001 && heart.petalGather < 0.999;
     if (!mesh.visible) return;
     // Integrate the audio-driven speed into the clock; scaling the clock itself made petals jump.

@@ -12,7 +12,7 @@ export const site: LoveSiteConfig = {
     heroSub: 'It started with one dance.',
     bloomLine: 'My girl, my stylist, and the prettiest view.',
     memoriesHint: 'Touch a memory.',
-    timelineTitle: 'From dance partners to us',
+    timelineTitle: 'This year, us',
     starlightLine: 'We really made some core memories here.',
     galleryTitle: 'Us, through every photoshoot',
     galleryPlaque: 'Our Gallery',
@@ -95,6 +95,22 @@ export const site: LoveSiteConfig = {
       },
     },
     {
+      // TODO(owner): placeholder photo reused from memory-04 until the batch photo day image lands.
+      id: 'memory-09',
+      title: 'Batch photo day',
+      date: 'June 2026',
+      caption:
+        'Our batch, all dressed up, and somehow you were the only one I kept looking at.',
+      orb: '/images/prototype/love-memory-04-orb.webp',
+      photo: {
+        src: '/images/prototype/love-memory-04.webp',
+        alt: 'Placeholder photo for “Batch photo day”',
+        width: 1122,
+        height: 1403,
+        blur: 'data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JYwC06CHgeYcg8Y3AAP7pkxe/nTql02D+HtliC5T0pRm7OyhwAZhsuBXqCcr2v8AniFebp2v6t2PIAAA=',
+      },
+    },
+    {
       id: 'memory-05',
       title: 'Our Marvel journey begins',
       date: 'July 2026',
@@ -111,14 +127,14 @@ export const site: LoveSiteConfig = {
     },
     {
       id: 'memory-06',
-      title: 'My gaming partner',
+      title: 'Gym partners',
       date: 'August 2026',
       caption:
-        'Player two, my favourite teammate, and the only one allowed to beat me.',
+        'We started training together. Same goals, same sore legs, and my favourite spotter.',
       orb: '/images/prototype/love-memory-06-orb.webp',
       photo: {
         src: '/images/prototype/love-memory-06.webp',
-        alt: 'Placeholder photo for “My gaming partner”',
+        alt: 'Placeholder photo for “Gym partners”',
         width: 1122,
         height: 1403,
         blur: 'data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAADwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JQBOgAzlCvkcWpXPVqQ4AAP5b1crtqa3aJCgGlHo72ZUBA7TNk5DaMHdZbhzGcUEqbj4I6HAtuLEyxghGnDl6Ji7wtBjuwlNZApmrsfNTWl9sE6NcG6dhd4ccSebRloAOKsOMWL+72XnRNh0BmjtN4Z9xaAAA',
@@ -140,29 +156,44 @@ export const site: LoveSiteConfig = {
     },
     {
       id: 'memory-08',
-      title: 'Wedding dance rehearsals',
+      title: 'Celebrating something special',
       date: 'October 2026',
-      caption:
-        'Practising for your sister’s big day. Dance partners again, just like the start.',
+      caption: 'A little milestone, just ours. Here’s to many more.',
       orb: '/images/prototype/love-memory-08-orb.webp',
       photo: {
         src: '/images/prototype/love-memory-08.webp',
-        alt: 'Placeholder photo for “Wedding dance rehearsals”',
+        alt: 'Placeholder photo for “Celebrating something special”',
         width: 1122,
         height: 1403,
         blur: 'data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JYwAATuup+NbjiDcqwAD2bOEWJqkz25xGGsPWN4hv1cZ9o0bvyb+6BYHYPDR6u06uW8WcAIziZGK+l1XlIw+YNZX510Z4iR54AwELfFOSLhm5x0bIt0LQUAA=',
+      },
+    },
+    {
+      // TODO(owner): placeholder photo reused from memory-07 until the wedding image lands.
+      id: 'memory-10',
+      title: 'Your sister’s wedding',
+      date: 'November 2026',
+      caption:
+        'Your sister’s big day, and dance partners again, just like the start.',
+      orb: '/images/prototype/love-memory-07-orb.webp',
+      photo: {
+        src: '/images/prototype/love-memory-07.webp',
+        alt: 'Placeholder photo for “Your sister’s wedding”',
+        width: 1122,
+        height: 1403,
+        blur: 'data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQAwCdASoQABQAPu1iqU2ppaQiMAgBMB2JYwCdAB9w/UHGgiIAAP5gBR4+OpeazhTUEVNAPeBVhHilAit59nKwd3pxktAgELfK/HhcKZEPMDBgvY2TuOySClltDth0guoOCbvH4oSXW7q9BLZ8NTDIAAA=',
       },
     },
   ],
   timeline: [
     {
       id: 'timeline-01',
-      date: 'December 2025',
-      title: 'Where it started',
-      text: 'Dance partners first. Then, somehow, us.',
+      date: 'January 2026',
+      title: 'New Year, together',
+      text: 'Our first New Year side by side, and a whole year of us ahead.',
       photo: {
         src: '/images/prototype/love-timeline-01.webp',
-        alt: 'Placeholder photo for “Where it started”',
+        alt: 'Placeholder photo for “New Year, together”',
         width: 1122,
         height: 1403,
         blur: 'data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JZWDrV5kTmA0TnA4AAP7vDviooGUOA9L2Z/HL8DOpZ88X3dGRYYp+09FdnVzcZJZK7opnemLHNIWvW0poFxYW1ygZXjEnLFDgAA==',
@@ -170,12 +201,12 @@ export const site: LoveSiteConfig = {
     },
     {
       id: 'timeline-02',
-      date: 'February 2026',
-      title: 'My birthday, our announcement',
-      text: 'The day we said it out loud. Posting, dancing, sharing the love, and everything changed.',
+      date: 'April 2026',
+      title: 'Our first Awurudu',
+      text: 'Our first Awurudu event together at uni, and of course, we danced.',
       photo: {
         src: '/images/prototype/love-timeline-02.webp',
-        alt: 'Placeholder photo for “My birthday, our announcement”',
+        alt: 'Placeholder photo for “Our first Awurudu”',
         width: 1122,
         height: 1403,
         blur: 'data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JQBOmUAS3wtwdRH9HT5ByRsAA/t7n03pzoXvs54hh/2Nh5Y4eXi34hXsSNlykk3U1ASh86P8gkgVrr1HbZJ3+31QZN/qHr9Kb79tFqHcoJd/e+f0/yBb4UCkxq17DnJDVLJfPnirvdxtgEQZ0OdAA',
@@ -183,12 +214,12 @@ export const site: LoveSiteConfig = {
     },
     {
       id: 'timeline-03',
-      date: 'May 2026',
-      title: 'Our first photoshoot',
-      text: 'The first time we modelled together. Something special, and a new beginning.',
+      date: 'August 2026',
+      title: 'Our best photoshoot',
+      text: 'Every shot a favourite. Proof we look best together.',
       photo: {
         src: '/images/prototype/love-timeline-03.webp',
-        alt: 'Placeholder photo for “Our first photoshoot”',
+        alt: 'Placeholder photo for “Our best photoshoot”',
         width: 1122,
         height: 1403,
         blur: 'data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JYwCdACL5Tr2O543SG3lIAAD+yEQjzywQopKkZRK1FrD2lii+61OEJP+cYEXwLHOiWtGoVsp3VIN1bSUS4WomAz+VESD2cBMuENdC99NIMh31Eh3WDJOcbJjoAA==',
@@ -197,8 +228,8 @@ export const site: LoveSiteConfig = {
     {
       id: 'timeline-04',
       date: 'September 2026',
-      title: 'We graduated together',
-      text: 'University really saved its best plot twist for the end.',
+      title: 'Graduation',
+      text: 'We graduated together. University really saved its best plot twist for the end.',
       featured: true,
       photo: {
         src: '/images/prototype/love-timeline-04.webp',
@@ -309,15 +340,19 @@ export const site: LoveSiteConfig = {
     },
   ],
   letter: {
-    salutation: 'My pretty lady,',
+    salutation: 'My pretty lady, 💗',
     paragraphs: [
-      'Happy birthday, baby! 🥳 Out of every day in the year, this one is my favourite, because it’s the day the world got you. And then somehow, one day, I got you too 🥹',
-      'We started as dance partners, just two people at uni practice. Then December happened, and by my birthday in February we stopped keeping it quiet. Posting non-stop, dancing, sharing the love, and honestly everything changed 🥰',
-      'Graduation season was chaos, and you were my sweet spot in the middle of all of it 😮‍💨 My peace, my safe place, my forever cheerleader. We graduated together, and university really saved its best plot twist for the end 💗',
-      'You’re my girl, my personal stylist (gotta give you credit for every good fit 🤌🏻) and my favourite teammate, on the dance floor and in every game. Our first photoshoot, every Marvel night, every little memory on this page is a piece of us, and I’d pick every single one again 😚',
-      'So here’s to another year of you, my little fairy 🧚🏻‍♀️ I hope it’s soft, bright, and full of everything you wish for 🦄 I’ll keep loving you in all the ways you deserve, wifey, through every spin and every dip, and everything we still have ahead of us 🥵💗',
+      'Happy birthday, babyyy! 🥳',
+      'You know me, I couldn’t just say happy birthday and leave it at that. 😂',
+      'Creating this website made me realise how much time, thought and love you put into the one you made for my birthday. That was so wholesome of you, baby. 🥹 Consider this my little tribute to that beautiful gesture.',
+      'I love how we can be romantic one minute and absolute idiots the next. From our random conversations to our little adventures, I love doing life with you. 🤪💞',
+      'I hope this year brings you more smiles, fewer worries and everything your little heart wishes for. I’ll be right there, hyping you up like the proud boyfriend I am. 🤌🏻💗',
+      'We’ve still got places to go, movies to watch, outfits to try, pictures to take and a million silly moments to share. 📸',
+      'Keep being your adorable, magical little self, my fairy. 🦄',
+      'And remember, you’ve got a boyfriend who’s a little too obsessed with you, and he’s perfectly happy about it. 😌',
+      'Love you sooooo much, wifey! 😚🥰',
     ],
-    signoff: 'Yours, always and forever 😘',
+    signoff: 'Your biggest fan, always. 🧚🏻‍♀️💗',
   },
   // TODO(owner): credit text required before release (ADR-0030).
   music: { src: '/audio/wedding-background.mp3', credit: '' },
