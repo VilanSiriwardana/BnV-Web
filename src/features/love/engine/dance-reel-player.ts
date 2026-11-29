@@ -22,7 +22,7 @@ const CONCURRENCY = 4;
 const RATE = 6;
 const MAX_DPR = 1.5;
 const COUNT = manifest.frames;
-const WARP = (manifest as { warp?: WarpPoints }).warp;
+const WARP = (manifest as unknown as { warp?: WarpPoints }).warp;
 const MIX_STEP = 0.02;
 const pad4 = (i: number) => String(i).padStart(4, '0');
 
