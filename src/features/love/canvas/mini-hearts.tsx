@@ -29,6 +29,10 @@ const dummy = new Object3D();
 const tap = { start: -Infinity, count: 0 };
 
 // Tap pool API (Experience §3.6): independent of `burst`.
+/** At or above this heart scale the burst is untouched; below it the mini-hearts compensate. */
+const REF_SCALE = 0.8;
+const MAX_BOOST = 3;
+
 export function spawnTapHearts(count = 6) {
   tap.start = performance.now();
   tap.count = Math.min(count, TAP_POOL);
@@ -45,7 +49,7 @@ export function heartShape(samples = 32) {
 }
 
 // Blueprint 054: the 3D floating hearts — two full round lobes, a soft cleft and one clean point,
-// built from béziers (the parametric heartPoint curve stays for the particle heart and the sky).
+// built from béziers (the parametric heartPoint curve stays for the particle heart).
 export function softHeartShape() {
   const s = new Shape();
   s.moveTo(0, -0.9);
@@ -211,15 +215,21 @@ export function MiniHearts({ tier }: { tier: Tier }) {
 
     const time = state.clock.elapsedTime;
     const b = heart.burst;
+    // They inherit the heart's scale: a small heart grows them back toward full-pose size.
+    const k = Math.min(
+      MAX_BOOST,
+      Math.max(1, REF_SCALE / Math.max(heart.scale, 0.01)),
+    );
+    const kr = Math.sqrt(k);
     instances.forEach((inst, i) => {
       let reach = 0;
       let scale = 0;
       if (i < burstCount) {
-        reach = inst.radius * easeOutCubic(b);
-        scale = inst.scale * smoothstep(b, 0, 0.15);
+        reach = inst.radius * kr * easeOutCubic(b);
+        scale = inst.scale * k * smoothstep(b, 0, 0.15);
       } else if (tapActive && i - burstCount < tap.count) {
-        reach = inst.radius * 0.6 * easeOutCubic(tapT);
-        scale = inst.scale * smoothstep(tapT, 0, 0.1) * (1 - tapT);
+        reach = inst.radius * 0.6 * kr * easeOutCubic(tapT);
+        scale = inst.scale * k * smoothstep(tapT, 0, 0.1) * (1 - tapT);
       }
       dummy.position.copy(inst.dir).multiplyScalar(reach);
       dummy.rotation.set(0, inst.spin * time, inst.spin * 0.3 * time);

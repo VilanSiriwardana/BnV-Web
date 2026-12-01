@@ -147,16 +147,13 @@ export function GalleryRitualOverlay({
         q('[data-welcome-dot]'),
         { scale: 0, duration: 0.4, ease: 'back.out(3)' },
         '<0.3',
-      )
-      // Blueprint 067: hold, then fade as she walks through the doors.
-      .to(
-        root,
-        { autoAlpha: 0, y: -24, duration: 0.8, ease: 'power1.in' },
-        '+=0.6',
       );
     // Blueprint 067: the welcome is scrubbed by the doors opening (scroll), not played on a timer.
+    // Nothing until the doors are ~45% open, so no letters sit over the closed leaves.
     const tick = () =>
-      void tl.progress(gsap.utils.clamp(0, 1, ritualState.door * 1.15));
+      void tl.progress(
+        gsap.utils.clamp(0, 1, (ritualState.door - 0.45) / 0.55),
+      );
     if (window.matchMedia(REDUCED_MOTION_QUERY).matches) {
       tl.kill();
       gsap.set(root, { autoAlpha: 0 });
@@ -166,10 +163,13 @@ export function GalleryRitualOverlay({
       tl.kill();
       word.revert();
       name.revert();
+      // The welcome lingers as she steps through the open doors, then drifts away.
       gsap.to(root, {
         autoAlpha: 0,
         y: '-=12',
-        duration: 0.5,
+        delay: 2.5,
+        duration: 1.2,
+        ease: 'power1.in',
         overwrite: true,
       });
     };

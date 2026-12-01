@@ -27,7 +27,19 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ['@react-three/drei', 'framer-motion'],
   },
   async headers() {
-    return [{ source: '/(.*)', headers: securityHeaders }];
+    return [
+      { source: '/(.*)', headers: securityHeaders },
+      // ADR-0033: the Wish candle listens for her breath; only /love may ask for the mic.
+      {
+        source: '/love/:path*',
+        headers: [
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(self), geolocation=()',
+          },
+        ],
+      },
+    ];
   },
   images: {
     formats: ['image/avif', 'image/webp'],

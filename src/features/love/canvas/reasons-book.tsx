@@ -204,6 +204,7 @@ function loadImage(
 
 export function ReasonsBook({ tier, items }: { tier: Tier; items: string[] }) {
   const camera = useThree((s) => s.camera);
+  const gl = useThree((s) => s.gl);
   const size = useThree((s) => s.size);
   const group = useRef<Group>(null);
   const book = useRef<Group>(null);
@@ -274,25 +275,71 @@ export function ReasonsBook({ tier, items }: { tier: Tier; items: string[] }) {
     const font = title ? getComputedStyle(title).fontFamily : 'serif';
     let live = true;
     const stops: (() => void)[] = [];
+    // Paint and upload one page per idle slot so the dance-to-book scroll never hitches.
+    const queue: (() => void)[] = [];
+    let idle = 0;
+    const pump = () => {
+      idle = 0;
+      const job = queue.shift();
+      if (!live || !job) return;
+      job();
+      if (queue.length) schedule();
+    };
+    const schedule = () => {
+      if (idle) return;
+      idle = window.requestIdleCallback
+        ? window.requestIdleCallback(pump, { timeout: 300 })
+        : window.setTimeout(pump, 16);
+    };
+    const enqueue = (job: () => void) => {
+      queue.push(job);
+      schedule();
+    };
+    const upload = (tex: CanvasTexture) => gl.initTexture(tex);
     void document.fonts.ready.then(() => {
       if (!live) return;
-      paintCover(kit.coverTex, palette, BOARD, font);
-      items.forEach((t, i) => paintReason(kit.text[i], i, t, palette, font));
+      enqueue(() => {
+        paintCover(kit.coverTex, palette, BOARD, font);
+        upload(kit.coverTex);
+      });
+      items.forEach((t, i) =>
+        enqueue(() => {
+          paintReason(kit.text[i], i, t, palette, font);
+          upload(kit.text[i]);
+        }),
+      );
       kit.photo.forEach((tex, i) => {
-        paintPhoto(tex, null, palette);
+        enqueue(() => {
+          paintPhoto(tex, null, palette);
+          upload(tex);
+        });
         if (i >= n) return;
         stops.push(
           loadImage(photoSrc(i), tier === 'high', (img) =>
-            paintPhoto(tex, img, palette),
+            enqueue(() => {
+              paintPhoto(tex, img, palette);
+              upload(tex);
+            }),
           ),
         );
+      });
+      // Build the shader programs ahead of the first visible frame.
+      enqueue(() => {
+        const g = group.current;
+        if (!g) return;
+        const was = g.visible;
+        g.visible = true;
+        void gl.compileAsync(g, camera).catch(() => undefined);
+        g.visible = was;
       });
     });
     return () => {
       live = false;
       stops.forEach((s) => s());
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
     };
-  }, [kit, items, n, tier]);
+  }, [kit, items, n, tier, gl, camera]);
 
   useEffect(
     () => () => {
@@ -307,10 +354,12 @@ export function ReasonsBook({ tier, items }: { tier: Tier; items: string[] }) {
   useFrame((_, delta) => {
     const g = group.current;
     if (!g) return;
+    // Ease in over the last stretch of the approach, once the dance copy has scrolled away.
+    const approach = MathUtils.smoothstep(reasons.enter, 0.55, 1);
     reveal.current = MathUtils.damp(
       reveal.current,
-      reasons.active || reasons.leaving ? 1 : 0,
-      8,
+      reasons.active || reasons.leaving ? 1 : approach,
+      6,
       delta,
     );
     g.visible = reveal.current > 0.01;
@@ -323,9 +372,14 @@ export function ReasonsBook({ tier, items }: { tier: Tier; items: string[] }) {
       (viewW * 0.95) / (PAGE_W * 2 + 0.2),
       (viewH * 0.72) / PAGE_H,
     );
-    g.scale.setScalar(fit * (0.92 + reveal.current * 0.08));
+    const rest = 1 - reveal.current;
+    g.scale.setScalar(fit * (0.8 + reveal.current * 0.2));
+    // Rises from below and tips upright as it arrives.
     g.position.y =
-      -viewH * 0.1 + (reasons.exit * viewH) / Math.max(1, size.height);
+      -viewH * 0.1 -
+      rest * rest * viewH * 0.45 +
+      (reasons.exit * viewH) / Math.max(1, size.height);
+    g.rotation.x = -rest * 0.35;
 
     // Blueprint 065: cover first, one leaf per segment, then the whole book folds shut and stays.
     const ph = bookPhase(reasons.progress, n);

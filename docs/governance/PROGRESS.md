@@ -637,3 +637,35 @@ Closed Gate A (milestone M0.3):
 ### Next Step
 
 - Manual QA: sign in as the seeded admin; change inquiry statuses; dispatch and cancel a test order and check `inventory` in Prisma Studio; with Cloudinary keys set, upload product and reference images.
+
+## 2026-11-28 - Love Site F10 Birthday Range (blueprint 090)
+
+### Summary
+
+- The Starlight "Our sky" constellation (F3) was replaced by an opt-in Birthday Range game: an overlay with its own canvas, balloons popped into compliment words, a heart boss, and a word banner. Calm, static tier and WebGL failure get an inline tap version. Details: [Love-Site-Romance-Additions.md](../references/love-site/Love-Site-Romance-Additions.md) F10 and [AI_SESSION_LOG.md](../AI_SESSION_LOG.md).
+
+### Tests
+
+- `npm run lint` and `npm test` (192) pass. Typecheck is clean for the changed files.
+
+### Known Gotchas
+
+- `npm run build` currently fails at its type-check step because of a corrupted `.next/dev/types/routes.d.ts` (written by a running `next dev`) and an existing TS2352 in `src/features/love/engine/dance-reel-player.ts`.
+
+### Next Step
+
+- Manual QA on `/love/<slug>?debug&s=starlight` (desktop, phone, Calm), then on real Android and iPhone devices.
+
+## 2026-11-29 - Love Site F10 Birthday Range follow-ups (blueprint 091)
+
+### Summary
+
+- Fixed the game dropping into Calm mode after the boss or Skip (an unremoved WebGL context-loss listener). Added a menu (Play / Exit) and Replay / Exit after the boss; moved the launcher below the heart. The gun now aims at the crosshair. Added shot, pop and boss sounds; balloons are about 3× faster with drift. Boss word changed to LEGENDARY QUEEN. Details: [AI_SESSION_LOG.md](../AI_SESSION_LOG.md).
+
+### Tests
+
+- `npx eslint src/features/love` and `npx vitest run src/features/love` (155) pass; the scratch typecheck shows only the existing errors.
+
+### Next Step
+
+- Manual QA of the menu, aiming, sounds, speed and Replay on desktop and phone.

@@ -99,17 +99,40 @@ function ThreadStage({ items }: { items: Item[] }) {
         node.style.top = `${pt.y}%`;
         const card = cards[i];
         if (!card) return;
-        card.style.left = mobile
-          ? ''
-          : `clamp(1rem, calc(${pt.x}% - 10rem), calc(100% - 21rem))`;
-        card.style.top = !mobile && i % 2 ? `calc(${pt.y}% + 4.5rem)` : '';
-        card.style.bottom =
-          !mobile && i % 2 === 0 ? `calc(${100 - pt.y}% + 4.5rem)` : '';
+        card.style.bottom = '';
+        if (mobile) {
+          card.style.left = '';
+          card.style.top = '';
+          return;
+        }
+        // Prefer alternating sides; flip if that side overflows the stage, then clamp inside it.
+        const W = el.clientWidth;
+        const H = el.clientHeight;
+        const px = (pt.x / 100) * W;
+        const py = (pt.y / 100) * H;
+        const gap = 72;
+        const m = 16;
+        const w = card.offsetWidth;
+        const h = card.offsetHeight;
+        const aboveFits = py - gap - h >= m;
+        const belowFits = py + gap + h <= H - m;
+        let above = i % 2 === 0;
+        if (above && !aboveFits && belowFits) above = false;
+        else if (!above && !belowFits && aboveFits) above = true;
+        const clamp = (v: number, lo: number, hi: number) =>
+          Math.max(lo, Math.min(v, hi));
+        card.style.top = `${clamp(above ? py - gap - h : py + gap, m, H - m - h)}px`;
+        card.style.left = `${clamp(px - w / 2, m, W - m - w)}px`;
       });
     };
+    let live = true;
     place();
+    document.fonts?.ready.then(() => live && place());
     window.addEventListener('resize', place);
-    return () => window.removeEventListener('resize', place);
+    return () => {
+      live = false;
+      window.removeEventListener('resize', place);
+    };
   }, []);
 
   const goTo = (i: number) => {
@@ -209,7 +232,7 @@ function ThreadStage({ items }: { items: Item[] }) {
               data-featured={t.featured ? 'true' : undefined}
               className={cn(
                 'border-gold/25 bg-surface invisible absolute flex gap-4 overflow-hidden rounded-lg border p-4 text-left opacity-0 shadow-[0_8px_32px_-12px_var(--gold)]',
-                'max-md:right-4 max-md:bottom-6 max-md:left-14 max-md:max-h-[38svh] md:w-80',
+                'max-md:right-4 max-md:bottom-6 max-md:left-14 max-md:max-h-[38svh] md:z-20 md:w-[min(26rem,calc(100%-2rem))]',
                 t.featured && 'border-gold',
               )}
             >
@@ -222,7 +245,9 @@ function ThreadStage({ items }: { items: Item[] }) {
               )}
               <div className="min-w-0">
                 <p className={labelText}>{t.date}</p>
-                <h3 className="text-h3 mt-1 break-words">{t.title}</h3>
+                <h3 className="text-h3 mt-1 break-normal hyphens-auto">
+                  {t.title}
+                </h3>
                 <p className="text-body mt-1 line-clamp-4 text-pretty">
                   {t.text}
                 </p>

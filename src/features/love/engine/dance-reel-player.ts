@@ -3,10 +3,12 @@ import gsap from 'gsap';
 import manifest from '../canvas/dance-reel-manifest.json';
 import {
   damp,
-  frameAt,
+  frameFloat,
   loadOrder,
   REEL_WINDOW,
+  warpProgress,
   windowAround,
+  type WarpPoints,
 } from './dance-reel-math';
 
 export type ReelSet = 'desktop' | 'mobile';
@@ -20,6 +22,8 @@ const CONCURRENCY = 4;
 const RATE = 6;
 const MAX_DPR = 1.5;
 const COUNT = manifest.frames;
+const WARP = (manifest as unknown as { warp?: WarpPoints }).warp;
+const MIX_STEP = 0.02;
 const pad4 = (i: number) => String(i).padStart(4, '0');
 
 // Blueprint 080: blobs for every frame, ImageBitmaps only inside a sliding window; one draw per frame change.
@@ -40,6 +44,8 @@ export function createDanceReel(
   let current = 0;
   let index = -1;
   let shown = -1;
+  let mix = 0;
+  let shownMix = -1;
   let dirty = true;
 
   const inWindow = (i: number) => Math.abs(i - index) <= radius;
@@ -75,16 +81,25 @@ export function createDanceReel(
     return -1;
   };
 
-  const draw = (i: number) => {
-    const b = bitmaps[i];
-    if (!ctx || !b) return;
+  const paint = (b: ImageBitmap, alpha: number) => {
     const { width: w, height: h } = canvas;
     const s = Math.min(w / b.width, h / b.height);
     const dw = b.width * s;
     const dh = b.height * s;
-    ctx.clearRect(0, 0, w, h);
-    ctx.drawImage(b, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    ctx!.globalAlpha = alpha;
+    ctx!.drawImage(b, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    ctx!.globalAlpha = 1;
+  };
+
+  // Crossfade a → b by `t`; a alone when b is missing.
+  const draw = (i: number, next?: ImageBitmap, t = 0) => {
+    const b = bitmaps[i];
+    if (!ctx || !b) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    paint(b, 1);
+    if (next && t > 0) paint(next, t);
     shown = i;
+    shownMix = next ? t : 0;
     if (!firstShown) {
       firstShown = true;
       onFirstFrame?.();
@@ -95,14 +110,24 @@ export function createDanceReel(
     if (!started) return;
     current = damp(current, target, deltaTime / 1000, RATE);
     if (Math.abs(current - target) < 1e-4) current = target;
-    const next = frameAt(current, COUNT);
+    const f = frameFloat(warpProgress(current, WARP), COUNT);
+    const base = Math.floor(f);
+    const next = Math.round(f);
+    mix = f - base;
     if (next !== index) {
       index = next;
       dirty = true;
     }
+    if (Math.abs(mix - shownMix) > MIX_STEP) dirty = true;
     if (!dirty) return;
     dirty = false;
     syncWindow();
+    const a = bitmaps[base];
+    const b = bitmaps[base + 1];
+    if (a && (b || mix === 0)) {
+      draw(base, b, mix);
+      return;
+    }
     const best = nearest();
     if (best >= 0 && (best !== shown || shown === -2)) draw(best);
   };

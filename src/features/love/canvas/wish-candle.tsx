@@ -1,6 +1,6 @@
 'use client';
 
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import {
   AdditiveBlending,
@@ -12,11 +12,10 @@ import {
   InstancedMesh,
   type Material,
   MeshBasicMaterial,
-  MeshPhysicalMaterial,
+  MeshStandardMaterial,
   NormalBlending,
   Object3D,
   PlaneGeometry,
-  type PointLight,
   ShaderMaterial,
   SphereGeometry,
   TubeGeometry,
@@ -83,7 +82,6 @@ function helixGeometry() {
 // and smoke at the wish-star point. Mounted by love-canvas only while the Wish section is near.
 export function WishCandle({ tier }: { tier: Tier }) {
   const group = useRef<Group>(null);
-  const flameLight = useRef<PointLight>(null);
   const point = useMemo(() => new Vector3(), []);
   // Low tiers keep the flat cake (tinted planes).
   const solid = TIERS[tier].cakeParticles > 0;
@@ -128,36 +126,31 @@ export function WishCandle({ tier }: { tier: Tier }) {
     });
     const flat = (color: Color) =>
       new MeshBasicMaterial({ color, transparent: true, opacity: 0 });
-    const sponge = new MeshPhysicalMaterial({
+    const sponge = new MeshStandardMaterial({
       color: lav.clone().multiplyScalar(0.85),
       roughness: 0.8,
-      sheen: 1,
-      sheenRoughness: 0.5,
-      sheenColor: cream,
       transparent: true,
       opacity: 0,
     });
-    const frost = new MeshPhysicalMaterial({
+    const frost = new MeshStandardMaterial({
       color: cream,
       roughness: 0.35,
-      clearcoat: 0.5,
-      clearcoatRoughness: 0.3,
       side: DoubleSide,
       transparent: true,
       opacity: 0,
     });
-    const goldMat = new MeshPhysicalMaterial({
+    const goldMat = new MeshStandardMaterial({
       color: gold,
       metalness: 0.9,
       roughness: 0.3,
       transparent: true,
       opacity: 0,
     });
-    const wax = new MeshPhysicalMaterial({
+    const wax = new MeshStandardMaterial({
       color: ivory,
       roughness: 0.5,
-      sheen: 0.6,
-      sheenColor: gold,
+      emissive: gold,
+      emissiveIntensity: 0,
       transparent: true,
       opacity: 0,
     });
@@ -203,6 +196,20 @@ export function WishCandle({ tier }: { tier: Tier }) {
     [parts],
   );
 
+  // Compile the cake's shaders while it is still hidden, so the Wish shows it without a stall.
+  const { gl, scene, camera } = useThree();
+  useEffect(() => {
+    const g = group.current;
+    if (!g) return;
+    g.visible = true;
+    gl.compileAsync(scene, camera)
+      .catch(() => {})
+      .finally(() => {
+        if (group.current) group.current.visible = candle.visible > 0.001;
+      });
+    g.visible = false;
+  }, [gl, scene, camera]);
+
   const partsRef = useRef(parts);
   useFrame((state, delta) => {
     const g = group.current;
@@ -224,12 +231,12 @@ export function WishCandle({ tier }: { tier: Tier }) {
       m.opacity = v;
       m.depthWrite = v > 0.99;
     }
-    if (flameLight.current)
-      flameLight.current.intensity =
-        v *
-        (1 - candle.out) *
-        (1 - 0.3 * candle.blow) *
-        (2.2 + 0.1 * Math.sin(fu.uTime.value * 23));
+    // The flame's warmth on the wax replaces a point light (a new light recompiles every material).
+    p.wax.emissiveIntensity =
+      v *
+      (1 - candle.out) *
+      (1 - 0.3 * candle.blow) *
+      (0.35 + 0.02 * Math.sin(fu.uTime.value * 23));
     p.flatStick.opacity = v;
     p.flatLower.opacity = v * 0.55;
     p.flatUpper.opacity = v * 0.55;
@@ -252,13 +259,6 @@ export function WishCandle({ tier }: { tier: Tier }) {
     <group ref={group} visible={false}>
       {solid ? (
         <group rotation={[TILT, 0, 0]}>
-          <pointLight
-            ref={flameLight}
-            position={[0, 0.1, 0.15]}
-            color={parts.goldMat.color}
-            intensity={0}
-            distance={2.5}
-          />
           <mesh
             geometry={parts.board}
             material={parts.goldMat}

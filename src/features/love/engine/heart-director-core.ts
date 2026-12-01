@@ -14,7 +14,6 @@ export const HEART_EVENTS = [
   'sealBreak',
   'finaleBurst',
   'finaleSpell',
-  'skyHeartIn',
   'candleOut',
   'reasonFront',
   'giftOpen',

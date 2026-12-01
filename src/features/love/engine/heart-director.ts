@@ -11,8 +11,6 @@ import {
 import {
   HEART_PATH,
   PETAL_SECTIONS,
-  isMobileViewport,
-  poseFor,
   type SectionId,
   WISH_REST,
 } from './heart-path';
@@ -74,6 +72,26 @@ function burst(
 }
 
 function sprayPetals() {
+  // Petals still out never vanish on a re-spray: the heart absorbs them first, then bursts anew.
+  if (
+    !reduced() &&
+    heart.petalRelease > 0.01 &&
+    heart.petalGather < 0.9 &&
+    heart.petalAbsorb < 0.5
+  ) {
+    gsap.killTweensOf(heart, 'petalGather');
+    gsap.to(heart, {
+      petalGather: 1,
+      duration: 0.35,
+      ease: 'power2.in',
+      onComplete: resetSpray,
+    });
+    return;
+  }
+  resetSpray();
+}
+
+function resetSpray() {
   heart.petalBurstAt.x = heart.ndc.x;
   heart.petalBurstAt.y = heart.ndc.y;
   heart.petalBurstId++;
@@ -102,7 +120,12 @@ function petalsOut(duration = 1.1) {
 
 // Blueprint 065: petals only arrive with a burst out of the heart.
 function petalsIn() {
-  if (heart.petalRelease > 0.01 && heart.petalGather < 0.99) {
+  // Only petals still mostly out drift back; anything largely gathered or absorbed bursts anew.
+  if (
+    heart.petalRelease > 0.01 &&
+    heart.petalGather < 0.35 &&
+    heart.petalAbsorb < 0.5
+  ) {
     gsap.to(heart, { petalGather: 0, duration: 0.6, overwrite: 'auto' });
     return;
   }
@@ -158,12 +181,6 @@ function build(event: HeartEvent, opts: PlayOptions, tl: gsap.core.Timeline) {
       case 'reform':
       case 'reasonFront':
         return;
-      case 'skyHeartIn': {
-        const to = poseFor('starlight', isMobileViewport());
-        tl.set(heart.ndc, { x: to.x, y: to.y }).set(heart, { scale: to.scale });
-        flash(tl, 0.4);
-        return;
-      }
       case 'candleOut':
         tl.set(candle, { out: 1, blow: 0 }).set(heart, { star: 1 });
         tl.to(heart, { starHold: 0, duration: 0.3 });
@@ -248,28 +265,6 @@ function build(event: HeartEvent, opts: PlayOptions, tl: gsap.core.Timeline) {
     case 'finaleSpell':
       finaleSpell(tl);
       return;
-    case 'skyHeartIn': {
-      const to = poseFor('starlight', isMobileViewport());
-      tl.to(
-        heart.ndc,
-        { x: to.x, y: to.y, duration: 1.2, ease: 'power3.inOut' },
-        0,
-      ).to(heart, { scale: to.scale, duration: 1.2, ease: 'power3.inOut' }, 0);
-      tl.to(heart, {
-        glow: baseGlow() + 0.5,
-        duration: 0.9,
-        ease: 'power2.out',
-      })
-        .fromTo(
-          heart,
-          { shine: 0 },
-          { shine: 1, duration: 1.1, ease: 'power1.inOut' },
-          '<',
-        )
-        .set(heart, { shine: 0 })
-        .to(heart, { glow: baseGlow(), duration: 1.4, ease: 'power2.inOut' });
-      return;
-    }
     case 'candleOut':
       candleOut(tl);
       return;

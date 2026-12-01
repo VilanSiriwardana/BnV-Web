@@ -6,8 +6,8 @@ import { markNear } from './act-state';
 import { launchConfetti } from './confetti-state';
 import { buildFinaleSpell, director } from './heart-director';
 import { replayHeroWeave } from './hero-intro';
-import { LETTER_OPEN_EVENT, session, SKY_COMPLETE_EVENT } from './session';
-import { poseFor, type SectionId, SKY_WAIT, WISH_REST } from './heart-path';
+import { LETTER_OPEN_EVENT, session } from './session';
+import { poseFor, type SectionId, WISH_REST } from './heart-path';
 import { candle } from './candle-state';
 import { spawnTapHearts } from '../canvas/mini-hearts';
 import { BEAT_REARM } from './dance-reel-math';
@@ -328,7 +328,7 @@ const buildTimeline: SectionBuilder = (root, mobile) => {
   const cards = gsap.utils.toArray<HTMLElement>('[data-card]', el);
   const featured = cards.findIndex((c) => c.dataset.featured === 'true');
   const startPose = poseFor('memories', mobile);
-  const endPose = poseFor(mobile ? 'starlight' : 'memories', mobile);
+  const endPose = poseFor(mobile ? 'timeline' : 'memories', mobile);
   const scale = mobile ? 0.26 : 0.3;
   let len = 0;
   let dash = 0;
@@ -455,61 +455,6 @@ const buildTimeline: SectionBuilder = (root, mobile) => {
     },
   });
 };
-// Starlight → Our sky (F3): the aurora and line open the stage (first 35 %); then the memory stars
-// fade in and the heart waits low while she connects them. ui/sky-constellation.tsx plays
-// skyHeartIn on completion; leaving forward asks it to finish the remaining links.
-const buildStarlight: SectionBuilder = (root, mobile) => {
-  const el = root.querySelector<HTMLElement>('#starlight');
-  if (!el) return;
-  baselineOn(el, 'starlight');
-  const from = poseFor('timeline', mobile);
-  const wait = mobile ? SKY_WAIT.mobile : SKY_WAIT.desktop;
-  const line = el.querySelector('[data-starlight-line]');
-  const sky = el.querySelector('[data-sky]');
-  const scrub = { immediateRender: false, ease: 'none' };
-  let lineOn = false;
-  let skyOn = false;
-  gsap.set(line, { autoAlpha: 0 });
-  gsap.set(sky, { autoAlpha: 0 });
-  const fade = (target: Element | null, show: boolean) =>
-    gsap.to(target, {
-      autoAlpha: show ? 1 : 0,
-      y: show ? 0 : 16,
-      duration: 0.5,
-      overwrite: 'auto',
-    });
-
-  gsap
-    .timeline({
-      scrollTrigger: {
-        trigger: el,
-        start: 'top bottom',
-        end: 'top top',
-        scrub: 0.8,
-      },
-    })
-    .fromTo(
-      heart.ndc,
-      { x: from.x, y: from.y },
-      { x: wait.x, y: wait.y, ...scrub },
-      0,
-    )
-    .fromTo(heart, { scale: 0.3 }, { scale: wait.scale, ...scrub }, 0);
-  ScrollTrigger.create({
-    trigger: el,
-    // Starts before the pin so the stars greet her earlier; the taller stage holds the heart longer.
-    start: 'top 40%',
-    end: 'bottom bottom',
-    onUpdate: ({ progress: p }) => {
-      const showLine = p < 0.18;
-      if (showLine !== lineOn) fade(line, (lineOn = showLine));
-      const showSky = p >= 0.12;
-      if (showSky !== skyOn) fade(sky, (skyOn = showSky));
-    },
-    onLeave: () => el.dispatchEvent(new Event(SKY_COMPLETE_EVENT)),
-  });
-};
-
 // Phase 12 (ADR-0035): the heart drifts to its gallery pose, then the sticky stage becomes the
 // corridor walk. Stage progress drives the camera; the gallery owns the camera only while pinned.
 function leaveGallery() {
@@ -522,8 +467,8 @@ const buildGallery: SectionBuilder = (root, mobile) => {
   const el = root.querySelector<HTMLElement>('#gallery');
   if (!el) return;
   baselineOn(el, 'gallery');
-  // Blueprint 073: Gallery follows Starlight again; the heart drifts in as the stage rises.
-  const from = poseFor('starlight', mobile);
+  // The heart drifts in from its timeline pose as the stage rises.
+  const from = poseFor('timeline', mobile);
   const to = poseFor('gallery', mobile);
   const scrub = { immediateRender: false, ease: 'none' };
   gsap
@@ -656,6 +601,12 @@ const buildDance: SectionBuilder = (root, mobile, tier) => {
       },
     },
   );
+  ScrollTrigger.create({
+    trigger: el,
+    start: 'top bottom',
+    once: true,
+    onEnter: () => markNear('reasons'),
+  });
   let armed = true;
   ScrollTrigger.create({
     trigger: el,
@@ -691,6 +642,9 @@ const buildReasons: SectionBuilder = (root, mobile) => {
         start: 'top bottom',
         end: 'top top',
         scrub: 0.8,
+        onUpdate: ({ progress }) => {
+          reasons.enter = progress;
+        },
       },
     })
     .fromTo(
@@ -731,6 +685,7 @@ const buildReasons: SectionBuilder = (root, mobile) => {
     reasons.active = false;
     reasons.leaving = false;
     reasons.exit = 0;
+    reasons.enter = 0;
   };
 };
 
@@ -739,39 +694,47 @@ const buildWish: SectionBuilder = (root) => {
   const el = root.querySelector<HTMLElement>('#wish');
   if (!el) return;
   baselineOn(el, 'wish');
-  ScrollTrigger.create({
-    trigger: el,
-    start: 'top center',
-    end: 'bottom center',
-    onToggle: ({ isActive }) => {
-      // F5: with the candle, the star appears only once the flame is out (candleOut).
-      const candleMode = !!el.querySelector('[data-wish-candle]');
-      if (candleMode)
-        gsap.to(candle, {
-          visible: isActive ? 1 : 0,
-          duration: 0.4,
-          overwrite: 'auto',
-        });
-      gsap.to(heart, {
-        star: isActive && (!candleMode || candle.out === 1) ? 1 : 0,
+  const sync = (isActive: boolean) => {
+    // F5: with the candle, the star appears only once the flame is out (candleOut).
+    const candleMode = !!el.querySelector('[data-wish-candle]');
+    if (candleMode)
+      gsap.to(candle, {
+        visible: isActive ? 1 : 0,
         duration: 0.4,
         overwrite: 'auto',
       });
-      if (!isActive) return;
-      gsap.to(heart.ndc, {
-        x: 0,
-        y: WISH_REST.y,
-        duration: 0.6,
-        overwrite: 'auto',
-      });
-      // Blueprint 065: with the candle lit, the heart waits hidden and rises from the smoke.
-      gsap.to(heart, {
-        scale: candleMode && candle.out < 1 ? 0.001 : WISH_REST.scale,
-        duration: 0.6,
-        overwrite: 'auto',
-      });
+    gsap.to(heart, {
+      star: isActive && (!candleMode || candle.out === 1) ? 1 : 0,
+      duration: 0.4,
+      overwrite: 'auto',
+    });
+    if (!isActive) return;
+    gsap.to(heart.ndc, {
+      x: 0,
+      y: WISH_REST.y,
+      duration: 0.6,
+      overwrite: 'auto',
+    });
+    // Blueprint 065: with the candle lit, the heart waits hidden and rises from the smoke.
+    gsap.to(heart, {
+      scale: candleMode && candle.out < 1 ? 0.001 : WISH_REST.scale,
+      duration: 0.6,
+      overwrite: 'auto',
+    });
+  };
+  // A rebuild/refresh while she is already inside never re-fires onToggle, so sync then too.
+  const st = ScrollTrigger.create({
+    trigger: el,
+    start: 'top 75%',
+    end: 'bottom 25%',
+    onToggle: (self) => sync(self.isActive),
+    // Only the candle's visibility is re-synced here, so a resize never yanks the heart mid-wish.
+    onRefresh: (self) => {
+      if (el.querySelector('[data-wish-candle]'))
+        gsap.set(candle, { visible: self.isActive ? 1 : 0 });
     },
   });
+  if (st.isActive) sync(true);
   return () => {
     candle.visible = 0;
   };
@@ -995,7 +958,6 @@ const sections = [
   buildBloom,
   buildMemories,
   buildTimeline,
-  buildStarlight,
   buildGallery,
   buildDance,
   buildReasons,

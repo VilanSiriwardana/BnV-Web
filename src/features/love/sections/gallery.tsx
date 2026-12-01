@@ -253,7 +253,7 @@ function GalleryWalkStage({
           type="button"
           data-gallery-exit
           onClick={exit}
-          className="focus-ring glass text-foreground border-gold/40 hover:border-gold text-small absolute right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] flex h-11 items-center gap-2 rounded-full border px-5 font-sans transition-colors"
+          className="focus-ring glass text-foreground border-gold/40 hover:border-gold text-small absolute top-[max(1rem,env(safe-area-inset-top))] left-4 z-20 flex h-11 items-center gap-2 rounded-full border px-5 font-sans transition-colors"
         >
           <DoorOpenIcon aria-hidden className="text-gold size-4" />
           Exit gallery

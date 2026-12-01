@@ -4,12 +4,11 @@ export const session = {
   finalePlayed: false,
   replayArmed: false, // true after Replay until the hero weave has played again
   galleryUnlocked: false, // gallery door ritual done this visit (blueprint 053)
+  rangeDone: false, // Birthday Range finished this visit (blueprint 090)
 };
 
 // Dispatched on #letter by story.ts buildLetter when she scrolls on without opening it.
 export const LETTER_OPEN_EVENT = 'love:letter-open';
-// Dispatched on #starlight when she scrolls on before joining every star (F3 auto-complete).
-export const SKY_COMPLETE_EVENT = 'love:sky-complete';
 
 const listeners = new Set<() => void>();
 
@@ -27,5 +26,6 @@ export function resetSession() {
   session.finalePlayed = false;
   session.replayArmed = true;
   session.galleryUnlocked = false;
+  session.rangeDone = false;
   listeners.forEach((fn) => fn());
 }

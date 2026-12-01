@@ -85,7 +85,7 @@ export function usePersistedValue(v: PersistedValue) {
 }
 
 const sets = new Map<string, PersistedSet>();
-export function progressSet(slug: string, name: 'gifts' | 'notes' | 'hearts') {
+export function progressSet(slug: string, name: 'notes' | 'hearts') {
   const key = loveKey(slug, name);
   let set = sets.get(key);
   if (!set) sets.set(key, (set = createPersistedSet(key)));
@@ -110,10 +110,9 @@ export const hiddenHearts = (slug: string) => progressSet(slug, 'hearts');
 
 export const huntIntroKey = (slug: string) => loveKey(slug, 'huntIntro');
 
-/** Blueprint 085: back to closed gifts, no hearts, no wish, intro unseen. */
+/** Blueprint 085: back to closed notes, no hearts, no wish, intro unseen. */
 export function resetProgress(slug: string) {
-  for (const n of ['gifts', 'notes', 'hearts'] as const)
-    progressSet(slug, n).clear();
+  for (const n of ['notes', 'hearts'] as const) progressSet(slug, n).clear();
   progressValue(slug, 'wish').set('');
   removeJSON(huntIntroKey(slug));
 }

@@ -47,6 +47,9 @@ const QUALITY = 74;
 const ALPHA_QUALITY = 50;
 const SETS = { desktop: 720, mobile: 480 };
 const PREVIEW = { hold: 0.25, spin: 0.55, dip: DIP };
+// Opening (rise + hands) interpolated `factor`× and given `share` of the scroll.
+const SMOOTH = { until: 32, factor: 4, share: 0.35 };
+const smoothSrc = path.join(root, 'private', 'dance-vid-smooth.mp4');
 
 // FFMPEG env → winget package install (PATH is stale until the shell restarts) → PATH.
 function findFfmpeg() {
@@ -80,13 +83,44 @@ const pngs = (dir) =>
 rmSync(tmpDir, { recursive: true, force: true });
 mkdirSync(tmpDir, { recursive: true });
 const ffmpeg = findFfmpeg();
+const { until, factor } = SMOOTH;
+const smoothing = spawnSync(
+  ffmpeg,
+  [
+    '-v',
+    'error',
+    '-y',
+    '-i',
+    src,
+    '-filter_complex',
+    `[0:v]split[a][b];[a]trim=end_frame=${until},setpts=PTS-STARTPTS,minterpolate=fps=${FPS * factor}:mi_mode=mci:mc_mode=aobmc:vsbmc=1,setpts=${factor}*PTS[a2];[b]trim=start_frame=${until},setpts=PTS-STARTPTS[b2];[a2][b2]concat=n=2:v=1[v]`,
+    '-map',
+    '[v]',
+    '-an',
+    '-r',
+    String(FPS),
+    '-c:v',
+    'libx264',
+    '-crf',
+    '10',
+    '-pix_fmt',
+    'yuv420p',
+    smoothSrc,
+  ],
+  { stdio: 'inherit' },
+);
+if (smoothing.error || smoothing.status !== 0) {
+  console.error(`ffmpeg smoothing failed (${ffmpeg}).`);
+  process.exit(1);
+}
+rmSync(alphaDir, { recursive: true, force: true });
 const run = spawnSync(
   ffmpeg,
   [
     '-v',
     'error',
     '-i',
-    src,
+    smoothSrc,
     '-an',
     '-fps_mode',
     'passthrough',
@@ -110,7 +144,7 @@ if (matte && pngs(alphaDir).length !== frames.length) {
     path.join(root, 'private', 'matte-venv', 'Scripts', 'python.exe');
   const matting = spawnSync(
     python,
-    [path.join('scripts', 'matte-dance-video.py'), src, alphaDir],
+    [path.join('scripts', 'matte-dance-video.py'), smoothSrc, alphaDir],
     { stdio: 'inherit' },
   );
   if (matting.error || matting.status !== 0) {
@@ -205,7 +239,30 @@ if (preview) {
   process.exit(0);
 }
 
-const manifest = { frames: frames.length, fps: FPS, dip: DIP, alpha: matte };
+// Source shares → smoothed frame shares; dip is stored in scroll space (inverse warp).
+const head = until * factor;
+const sourceFrames = frames.length - head + until;
+const last = frames.length - 1;
+const hands = (head - 1) / last;
+const dipFrame = Math.min(
+  last,
+  head + Math.round(DIP * (sourceFrames - 1)) - until,
+);
+const dipShare = dipFrame / last;
+const dipScroll =
+  SMOOTH.share + ((dipShare - hands) / (1 - hands)) * (1 - SMOOTH.share);
+const round3 = (v) => Math.round(v * 1000) / 1000;
+const manifest = {
+  frames: frames.length,
+  fps: FPS,
+  dip: round3(dipScroll),
+  alpha: matte,
+  warp: [
+    [0, 0],
+    [SMOOTH.share, round3(hands)],
+    [1, 1],
+  ],
+};
 const bytes = {};
 
 for (const [set, width] of Object.entries(SETS)) {
@@ -230,7 +287,7 @@ for (const [set, width] of Object.entries(SETS)) {
 mkdirSync(path.join(outDir, 'posters'), { recursive: true });
 const posters = {
   'reel-start.webp': frames[0],
-  'reel-dip.webp': frameAtShare(DIP),
+  'reel-dip.webp': frames[dipFrame],
 };
 for (const [name, file] of Object.entries(posters)) {
   const out = path.join(outDir, 'posters', name);

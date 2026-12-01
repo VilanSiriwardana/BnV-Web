@@ -396,8 +396,8 @@ export function GalleryDoorway({ curve }: { curve: CatmullRomCurve3 }) {
 
 const PLAQUE_W = 1.3;
 const PLAQUE_H = 0.32;
-/** Blueprint 061: the welcome plaque sits on the arch face, under the crest. */
-export const PLAQUE_LOCAL = { x: 0, y: 2.66, z: 0.32 };
+/** Engraved into the gold arch face (front ≈ 0.13), just behind the crest heart (z 0.16). */
+export const PLAQUE_LOCAL = { x: 0, y: 2.66, z: 0.136 };
 const edgeL = new Vector3();
 const edgeR = new Vector3();
 
@@ -442,22 +442,24 @@ function WelcomePlaque() {
       const gold = root
         ? readTokenColors(root).gold.night
         : new Color('#d4ad55');
-      const hex = `#${gold.getHexString()}`;
+      const tone = (k: number) =>
+        `#${gold.clone().multiplyScalar(k).getHexString()}`;
       const { width: w, height: h } = cv;
       c.clearRect(0, 0, w, h);
       c.textAlign = 'center';
       c.textBaseline = 'middle';
-      c.fillStyle = hex;
-      c.shadowColor = hex;
-      c.shadowBlur = 18;
       const font = word ? getComputedStyle(word).fontFamily : 'serif';
-      c.font = `500 ${h * 0.42}px ${font}`;
+      c.font = `600 ${h * 0.42}px ${font}`;
       c.letterSpacing = `${h * 0.06}px`;
-      c.fillText(
-        (name.dataset.galleryPlaque ?? '').toUpperCase(),
-        w / 2,
-        h * 0.52,
-      );
+      const text = (name.dataset.galleryPlaque ?? '').toUpperCase();
+      const d = Math.max(1.5, h * 0.012);
+      // Engraved: lit lower lip, shadowed upper wall, then the darker recessed floor.
+      c.fillStyle = tone(1.35);
+      c.fillText(text, w / 2, h * 0.52 + d);
+      c.fillStyle = tone(0.18);
+      c.fillText(text, w / 2, h * 0.52 - d);
+      c.fillStyle = tone(0.5);
+      c.fillText(text, w / 2, h * 0.52);
       c.letterSpacing = '0px';
       kitRef.current.texture.needsUpdate = true;
     };

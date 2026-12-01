@@ -22,7 +22,6 @@ import { TierProvider, useTier } from './engine/tier-provider';
 import { useQuiet } from './engine/use-quiet';
 import { Afterglow, AfterglowLink } from './sections/afterglow';
 import { Bloom } from './sections/bloom';
-import { Starlight } from './sections/starlight';
 import { Finale } from './sections/finale';
 import { Dance } from './sections/dance';
 import { Gallery } from './sections/gallery';
@@ -36,6 +35,7 @@ import { Wish } from './sections/wish';
 import { CalmModeToggle } from './ui/calm-mode-toggle';
 import { FoundChip } from './ui/found-chip';
 import { HuntIntroDialog } from './ui/hunt-intro-dialog';
+import { JumpButtons } from './ui/jump-buttons';
 import { LoveSlugContext } from './ui/hidden-heart';
 import { MusicToggle } from './ui/music-toggle';
 import { LoveCursor } from './ui/love-cursor';
@@ -175,7 +175,7 @@ function LoveStory({ site }: { site: LoveSiteConfig }) {
       {debug && HeartDebugPanel && <HeartDebugPanel />}
       {debug && GalleryDebugPanel && <GalleryDebugPanel />}
       <main id="love-main">
-        <Hero name={name} sub={site.copy.heroSub} />
+        <Hero name={site.copy.heroName ?? name} sub={site.copy.heroSub} />
         <Bloom
           line={site.copy.bloomLine}
           lines={site.copy.bloomLines}
@@ -183,14 +183,6 @@ function LoveStory({ site }: { site: LoveSiteConfig }) {
         />
         <Memories hint={site.copy.memoriesHint} memories={site.memories} />
         <Timeline title={site.copy.timelineTitle} items={site.timeline} />
-        <Starlight
-          line={site.copy.starlightLine}
-          hint={site.copy.skyHint ?? 'Join the stars, one to the next.'}
-          done={site.copy.skyDone ?? 'It was always a heart.'}
-          reveal={site.copy.skyReveal ?? []}
-          slug={site.slug}
-          memories={site.memories}
-        />
         <Gallery
           title={site.copy.galleryTitle}
           photos={site.gallery}
@@ -208,7 +200,7 @@ function LoveStory({ site }: { site: LoveSiteConfig }) {
           items={site.reasons ?? []}
         />
         <Wish
-          name={name}
+          name={site.copy.wishName ?? name}
           prompt={site.copy.wishPrompt}
           done={site.copy.wishDone}
           candleMode={candleMode}
@@ -244,6 +236,7 @@ function LoveStory({ site }: { site: LoveSiteConfig }) {
       />
       {entered && <MusicToggle />}
       {entered && <FoundChip slug={site.slug} />}
+      {entered && <JumpButtons slug={site.slug} />}
       <HuntIntroDialog
         open={hunt}
         onClose={() => {

@@ -26,6 +26,7 @@ export function LoveCursor() {
       `[data-love-root]{cursor:${CURSOR_DEFAULT}}`,
       `[data-love-root] a,[data-love-root] button,[data-love-root] [role="button"],[data-love-root] .cursor-pointer{cursor:${CURSOR_POINTER}}`,
       `[data-love-root] [role="scrollbar"]{cursor:${CURSOR_POINTER}}`,
+      `[data-love-root][data-hover],[data-love-root][data-hover] *{cursor:${CURSOR_POINTER}}`,
       `[data-love-root] [data-scroll-thumb]{cursor:${CURSOR_GRAB}}`,
       `[data-love-root] [role="scrollbar"]:active,[data-love-root] [data-scroll-thumb]:active{cursor:${CURSOR_GRABBING}}`,
     ].join('');

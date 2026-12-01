@@ -5,12 +5,13 @@ export const TIER_ORDER: readonly Tier[] = ['high', 'mid', 'low', 'static'];
 // Tech Stack §8.2. `static` = no canvas (DOM-only path).
 // Gallery walk (Phase 12): step-down drops reflection, then motes, then companion, then bloom.
 // galleryResident = photo textures kept on the GPU (the camera's frame plus the next few).
+// Birthday Range (blueprint 090): wordDust = points per popped word; rangeSway = scope breathing.
 export const TIERS = {
   high: {
     particles: 18000,
     dpr: 1.75,
     bloom: 'on',
-    orbs: 8,
+    orbs: 10,
     confetti: 300,
     miniHearts: 40,
     petals: 120,
@@ -23,12 +24,14 @@ export const TIERS = {
     galleryHiRes: true,
     galleryShards: 32,
     gallerySparkle: true,
+    wordDust: 800,
+    rangeSway: true,
   },
   mid: {
     particles: 8000,
     dpr: 1.5,
     bloom: 'reduced',
-    orbs: 8,
+    orbs: 10,
     confetti: 160,
     miniHearts: 28,
     petals: 70,
@@ -41,6 +44,8 @@ export const TIERS = {
     galleryHiRes: false,
     galleryShards: 32,
     gallerySparkle: true,
+    wordDust: 500,
+    rangeSway: true,
   },
   low: {
     particles: 3000,
@@ -59,6 +64,8 @@ export const TIERS = {
     galleryHiRes: false,
     galleryShards: 16,
     gallerySparkle: false,
+    wordDust: 300,
+    rangeSway: false,
   },
   static: {
     particles: 0,
@@ -77,6 +84,8 @@ export const TIERS = {
     galleryHiRes: false,
     galleryShards: 0,
     gallerySparkle: false,
+    wordDust: 0,
+    rangeSway: false,
   },
 } as const satisfies Record<
   Tier,
@@ -97,6 +106,8 @@ export const TIERS = {
     galleryHiRes: boolean;
     galleryShards: number;
     gallerySparkle: boolean;
+    wordDust: number;
+    rangeSway: boolean;
   }
 >;
 

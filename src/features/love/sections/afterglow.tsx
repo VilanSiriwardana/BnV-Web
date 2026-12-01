@@ -8,7 +8,6 @@ import type { LoveSiteConfig } from '../config';
 import { progressValue, usePersistedValue } from '../engine/hidden-hearts';
 import { useLoveScroll } from '../engine/scroll-engine';
 import { useQuiet } from '../engine/use-quiet';
-import { AfterglowGifts } from './afterglow-gifts';
 import { AfterglowNotes } from './afterglow-notes';
 import { AfterglowSecret } from './afterglow-secret';
 import { HeartDivider } from './letter-ornaments';
@@ -58,7 +57,6 @@ export function Afterglow({ site, onReplay }: Props) {
             </div>
           </div>
         )}
-        {room.gifts && <AfterglowGifts slug={site.slug} gifts={room.gifts} />}
         {room.openWhen && room.openWhen.length > 0 && (
           <AfterglowNotes
             slug={site.slug}
@@ -67,7 +65,13 @@ export function Afterglow({ site, onReplay }: Props) {
           />
         )}
         {room.secret && (
-          <AfterglowSecret slug={site.slug} secret={room.secret} />
+          <AfterglowSecret
+            slug={site.slug}
+            secret={room.secret}
+            game={site.game}
+            hint={site.copy.rangeHint ?? 'Pop them all'}
+            name={site.recipient.name}
+          />
         )}
       </div>
       <div data-reveal className="mt-32 flex flex-col items-center gap-6">

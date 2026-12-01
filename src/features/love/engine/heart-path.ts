@@ -7,7 +7,6 @@ export const SECTION_IDS = [
   'bloom',
   'memories',
   'timeline',
-  'starlight',
   'gallery',
   'dance',
   'reasons',
@@ -24,7 +23,6 @@ export const PETAL_SECTIONS: Partial<Record<SectionId, { dim: number }>> = {
   bloom: { dim: 0 },
   memories: { dim: 0 },
   timeline: { dim: 0 },
-  starlight: { dim: 0.3 },
   dance: { dim: 0 },
   letter: { dim: 0.35 },
   finale: { dim: 0 },
@@ -65,12 +63,6 @@ export const HEART_PATH: Record<SectionId, PathEntry> = {
     mobile: { x: -0.8, y: 0, scale: 0.26 },
     gold: 0.2,
     glow: 0.6,
-  },
-  starlight: {
-    desktop: { x: 0, y: 0.04, scale: 0.42 },
-    mobile: { x: 0, y: 0.04, scale: 0.32 },
-    gold: 0.4,
-    glow: 0.5,
   },
   gallery: {
     desktop: { x: 0.86, y: -0.78, scale: 0.2 },
@@ -131,13 +123,6 @@ export const WISH_STAR_NDC = { x: 0, y: 0.18 };
 export const WISH_REST = { y: -0.2, scale: 0.35 };
 export const WISH_TOP = { y: 0.13, scale: 0.5 };
 export const WISH_BLOW_TOP = { y: 0.03, scale: 0.42 };
-
-// Our sky (F3): the heart waits low while she connects the stars, then rises into the shape
-// (HEART_PATH.starlight, via skyHeartIn).
-export const SKY_WAIT = {
-  desktop: { x: 0, y: -0.75, scale: 0.2 },
-  mobile: { x: 0, y: -0.8, scale: 0.18 },
-};
 
 // Live viewport (world units at the heart's depth) → world position.
 export function ndcToWorld(

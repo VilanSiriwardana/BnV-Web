@@ -50,6 +50,15 @@ describe('stepTier', () => {
     expect(TIERS.low.gallerySparkle).toBe(false);
   });
 
+  it('thins the Birthday Range dust and sway down the tiers', () => {
+    expect(TIERS.high.wordDust).toBe(800);
+    expect(TIERS.mid.wordDust).toBe(500);
+    expect(TIERS.low.wordDust).toBe(300);
+    expect(TIERS.static.wordDust).toBe(0);
+    expect(TIERS.mid.rangeSway).toBe(true);
+    expect(TIERS.low.rangeSway).toBe(false);
+  });
+
   it('keeps bloom off on low', () => {
     expect(TIERS.low.bloom).toBe('off');
   });

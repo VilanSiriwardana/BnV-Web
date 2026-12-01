@@ -18,8 +18,9 @@ export type LoveSiteConfig = {
     bloomLine: string;
     memoriesHint: string;
     timelineTitle: string;
-    starlightLine: string;
     galleryTitle: string;
+    /** Hero headline name; default the recipient name. */
+    heroName?: string;
     /** Gate small-caps line; default "Made for you". */
     gateEyebrow?: string;
     /** Gate hold hint; default "Press and hold". */
@@ -33,6 +34,8 @@ export type LoveSiteConfig = {
     danceTitle: string;
     danceLine: string;
     wishPrompt: string;
+    /** Wish heading name; default recipient name. */
+    wishName?: string;
     wishDone: string;
     letterTitle: string;
     finaleMessage: string;
@@ -42,9 +45,9 @@ export type LoveSiteConfig = {
     bloomEmphasis?: string;
     reasonsTitle?: string;
     reasonsHint?: string;
-    skyHint?: string;
-    skyDone?: string;
-    skyReveal?: string[];
+    /** F10 Birthday Range launcher (defaults 'Birthday Range' / 'Pop them all'). */
+    rangeTitle?: string;
+    rangeHint?: string;
     blowHint?: string;
     afterglowTitle?: string;
     afterglowIntro?: string;
@@ -78,25 +81,21 @@ export type LoveSiteConfig = {
   };
   music: { src: string; credit: string };
   reasons?: string[];
+  /** F10 Birthday Range (blueprint 090). Absent: the secret room shows no Play button. */
+  game?: {
+    /** Exactly 12, each at most 14 characters; banner order follows this list. */
+    words: string[];
+    /** Bonus words from gold balloons (streak 5+), at most 3 per game. */
+    spareWords?: string[];
+    /** At most 16 characters; not one of `words` or `spareWords`. */
+    bossWord: string;
+    squadName?: string;
+    /** Default 'Happy birthday, {name}.' */
+    finalLine?: string;
+  };
   wish?: { mode?: 'candle' | 'star' };
   finale?: { spell?: { line1?: string; line2?: string } };
   afterglow?: {
-    gifts?: {
-      mode: 'pick-one' | 'open-all' | 'sequence';
-      items: {
-        id: string;
-        label: string;
-        title: string;
-        text: string;
-        plan?: {
-          startsAt: string;
-          durationMin: number;
-          place: string;
-          mapsQuery?: string;
-          note?: string;
-        };
-      }[];
-    };
     openWhen?: {
       id: string;
       label: string;

@@ -19,43 +19,44 @@
 
 Build from the phase guides; this spec holds the full detail they reference. Feature IDs (F1–F9, U1–U6) stay the same.
 
-| Phase | Guide                                                                         | Milestone | Spec item                                                                   |
-| ----- | ----------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------------- |
-| 8     | [Look, polish and foundations](phases/Phase-8-Look-Polish-and-Foundations.md) | M22       | Shared systems: ADRs, config (§3.1), `persist.ts` (§3.3), `chime.ts` (§3.4) |
-| 8     |                                                                               | M23       | U1 Look (§9.1)                                                              |
-| 8     |                                                                               | M24       | U2 Bloom line (§9.2)                                                        |
-| 8     |                                                                               | M25       | U6 Finale and buttons (§9.6)                                                |
-| 8     |                                                                               | M26       | U4 Wish UI (§9.4)                                                           |
-| 8     |                                                                               | M27       | U5 Letter frame (§9.5)                                                      |
-| 9     | [Interactive heart moments](phases/Phase-9-Interactive-Heart-Moments.md)      | M28       | F5 blow-detector spike (old M22 spike)                                      |
-| 9     |                                                                               | M29       | F1 Finale spell                                                             |
-| 9     |                                                                               | M30       | F2 Voice note                                                               |
-| 9     |                                                                               | M31       | F3 Our sky                                                                  |
-| 9     |                                                                               | M32       | F4 Reasons ring                                                             |
-| 9     |                                                                               | M33       | F5 Candle wish                                                              |
-| 10    | [Afterglow room and QA](phases/Phase-10-Afterglow-Room-and-QA.md)             | M34       | F6 Afterglow                                                                |
-| 10    |                                                                               | M35       | F7 Gifts and plan                                                           |
-| 10    |                                                                               | M36       | F8 Open when… and F9 Hidden hearts                                          |
-| 10    |                                                                               | M37       | QA (§6, §11 except Dance)                                                   |
-| 11    | [Dance reel](phases/Phase-11-Dance-Reel.md)                                   | M38       | U3 clip gate (old MU3a, owner task, **starts now in parallel**)             |
-| 11    |                                                                               | M39       | U3 player (old MU3b)                                                        |
-| 11    |                                                                               | M40       | U3 final clip and removal of the particle dancers (old MU3c)                |
+| Phase | Guide                                                                         | Milestone | Spec item                                                                       |
+| ----- | ----------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------- |
+| 8     | [Look, polish and foundations](phases/Phase-8-Look-Polish-and-Foundations.md) | M22       | Shared systems: ADRs, config (§3.1), `persist.ts` (§3.3), `chime.ts` (§3.4)     |
+| 8     |                                                                               | M23       | U1 Look (§9.1)                                                                  |
+| 8     |                                                                               | M24       | U2 Bloom line (§9.2)                                                            |
+| 8     |                                                                               | M25       | U6 Finale and buttons (§9.6)                                                    |
+| 8     |                                                                               | M26       | U4 Wish UI (§9.4)                                                               |
+| 8     |                                                                               | M27       | U5 Letter frame (§9.5)                                                          |
+| 9     | [Interactive heart moments](phases/Phase-9-Interactive-Heart-Moments.md)      | M28       | F5 blow-detector spike (old M22 spike)                                          |
+| 9     |                                                                               | M29       | F1 Finale spell                                                                 |
+| 9     |                                                                               | M30       | F2 Voice note                                                                   |
+| 9     |                                                                               | M31       | ~~F3 Our sky~~ built, then superseded by **F10 Birthday Range** (blueprint 090) |
+| 9     |                                                                               | M32       | F4 Reasons ring                                                                 |
+| 9     |                                                                               | M33       | F5 Candle wish                                                                  |
+| 10    | [Afterglow room and QA](phases/Phase-10-Afterglow-Room-and-QA.md)             | M34       | F6 Afterglow                                                                    |
+| 10    |                                                                               | M35       | F7 Gifts and plan                                                               |
+| 10    |                                                                               | M36       | F8 Open when… and F9 Hidden hearts                                              |
+| 10    |                                                                               | M37       | QA (§6, §11 except Dance)                                                       |
+| 11    | [Dance reel](phases/Phase-11-Dance-Reel.md)                                   | M38       | U3 clip gate (old MU3a, owner task, **starts now in parallel**)                 |
+| 11    |                                                                               | M39       | U3 player (old MU3b)                                                            |
+| 11    |                                                                               | M40       | U3 final clip and removal of the particle dancers (old MU3c)                    |
 
 ---
 
 ## 1. What is being added
 
-| #   | Feature                                    | Type                                 | Where                  | Effort      |
-| --- | ------------------------------------------ | ------------------------------------ | ---------------------- | ----------- |
-| F1  | **Heart spells her name and "I love you"** | Personal touch                       | Finale                 | Medium      |
-| F2  | **Your voice note**                        | Personal touch                       | Letter                 | Low–medium  |
-| F3  | **Our sky: join the stars into a heart**   | New interaction (upgrades Starlight) | Starlight              | Medium      |
-| F4  | **Reasons ring** (12 reasons she can spin) | New section                          | After Dance            | Medium      |
-| F5  | **Candle wish** (blow on the microphone)   | Personal touch (variant of Wish)     | Wish                   | Medium–high |
-| F6  | **Afterglow room** (container)             | New section                          | After Finale           | Low         |
-| F7  | **Surprise gifts + real-world plan**       | New section                          | Afterglow              | Medium      |
-| F8  | **Open when… sealed notes**                | New section                          | Afterglow              | Low–medium  |
-| F9  | **Hidden hearts + secret room**            | Personal touch                       | Everywhere + Afterglow | Medium      |
+| #   | Feature                                                          | Type                                 | Where                  | Effort      |
+| --- | ---------------------------------------------------------------- | ------------------------------------ | ---------------------- | ----------- |
+| F1  | **Heart spells her name and "I love you"**                       | Personal touch                       | Finale                 | Medium      |
+| F2  | **Your voice note**                                              | Personal touch                       | Letter                 | Low–medium  |
+| F3  | ~~**Our sky: join the stars into a heart**~~ (superseded by F10) | New interaction (upgrades Starlight) | Starlight              | Medium      |
+| F4  | **Reasons ring** (12 reasons she can spin)                       | New section                          | After Dance            | Medium      |
+| F5  | **Candle wish** (blow on the microphone)                         | Personal touch (variant of Wish)     | Wish                   | Medium–high |
+| F6  | **Afterglow room** (container)                                   | New section                          | After Finale           | Low         |
+| F7  | **Surprise gifts + real-world plan**                             | New section                          | Afterglow              | Medium      |
+| F8  | **Open when… sealed notes**                                      | New section                          | Afterglow              | Low–medium  |
+| F9  | **Hidden hearts + secret room**                                  | Personal touch                       | Everywhere + Afterglow | Medium      |
+| F10 | **Birthday Range** (pop balloons into words)                     | Opt-in game (replaces F3)            | Starlight              | High        |
 
 **Not in scope (offered earlier, not chosen):** midnight unlock or countdown, daily notes, wallpaper keepsake, WhatsApp reply button, touch sparkle trail, scratch-to-reveal photo, favourite-flower petals, dynamic music mix. Each can be added later as a small separate task. One tiny shared helper (procedural chimes, §3.4) is included because F3 and F4 need audible feedback.
 
@@ -76,22 +77,22 @@ Build from the phase guides; this spec holds the full detail they reference. Fea
 
 ## 2. New journey map
 
-| #      | Section                     | `id`        | Change                                                                      |
-| ------ | --------------------------- | ----------- | --------------------------------------------------------------------------- |
-| 0      | Gate                        | `gate`      | unchanged                                                                   |
-| 1      | Hero                        | `hero`      | unchanged                                                                   |
-| 2      | Bloom                       | `bloom`     | unchanged                                                                   |
-| 3      | Memories                    | `memories`  | unchanged                                                                   |
-| 4      | Timeline                    | `timeline`  | unchanged                                                                   |
-| 5      | **Our sky** (was Starlight) | `starlight` | **F3**: becomes interactive; stage 100 vh → 220 vh                          |
-| 6      | Gallery                     | `gallery`   | unchanged                                                                   |
-| 6b     | Dance                       | `dance`     | **U3**: re-implemented as a pre-rendered couple played by scroll (see §9.3) |
-| **6c** | **Reasons**                 | `reasons`   | **F4: new**, 250 vh sticky stage                                            |
-| 7      | Wish                        | `wish`      | **F5**: candle variant with the existing star as fallback                   |
-| 8      | Letter                      | `letter`    | **F2**: voice note after the text reveals                                   |
-| 9      | Finale                      | `finale`    | **F1**: `finaleSpell` replaces `finaleBurst`                                |
-| **10** | **Afterglow**               | `afterglow` | **F6–F8: new**, natural flow, quiet room                                    |
-| –      | Hidden hearts               | –           | **F9**: five tiny hearts across sections; reward in Afterglow               |
+| #      | Section                                                   | `id`        | Change                                                                      |
+| ------ | --------------------------------------------------------- | ----------- | --------------------------------------------------------------------------- |
+| 0      | Gate                                                      | `gate`      | unchanged                                                                   |
+| 1      | Hero                                                      | `hero`      | unchanged                                                                   |
+| 2      | Bloom                                                     | `bloom`     | unchanged                                                                   |
+| 3      | Memories                                                  | `memories`  | unchanged                                                                   |
+| 4      | Timeline                                                  | `timeline`  | unchanged                                                                   |
+| 5      | **Birthday Range** (opt-in overlay, section id unchanged) | `starlight` | **F10**: aurora + line + launcher; stage 150 vh                             |
+| 6      | Gallery                                                   | `gallery`   | unchanged                                                                   |
+| 6b     | Dance                                                     | `dance`     | **U3**: re-implemented as a pre-rendered couple played by scroll (see §9.3) |
+| **6c** | **Reasons**                                               | `reasons`   | **F4: new**, 250 vh sticky stage                                            |
+| 7      | Wish                                                      | `wish`      | **F5**: candle variant with the existing star as fallback                   |
+| 8      | Letter                                                    | `letter`    | **F2**: voice note after the text reveals                                   |
+| 9      | Finale                                                    | `finale`    | **F1**: `finaleSpell` replaces `finaleBurst`                                |
+| **10** | **Afterglow**                                             | `afterglow` | **F6–F8: new**, natural flow, quiet room                                    |
+| –      | Hidden hearts                                             | –           | **F9**: five tiny hearts across sections; reward in Afterglow               |
 
 The emotional flow stays: pictures (Gallery) → movement (Dance) → **words of love (Reasons)** → celebration (Wish) → intimacy (Letter) → resolution (Finale) → **a quiet room for those who linger (Afterglow)**.
 
@@ -101,13 +102,11 @@ The emotional flow stays: pictures (Gallery) → movement (Dance) → **words of
 
 `HEART_PATH` is `Record<SectionId, { desktop: {x, y, scale}; mobile: {x, y, scale}; gold; glow }>`, keyed by `SECTION_IDS` (`engine/heart-path.ts:5–29`). New ids (`reasons`, `afterglow`) must be added to `SECTION_IDS` **and** `HEART_PATH`; the debug panel's `?s=` list should import `SECTION_IDS` instead of its own copy (`dev/heart-debug-panel.tsx:15`).
 
-| Section            | Desktop                                             | Mobile              | Gold | Glow | Note                                            |
-| ------------------ | --------------------------------------------------- | ------------------- | ---- | ---- | ----------------------------------------------- |
-| Our sky (waiting)  | (0, −0.75) s0.20                                    | (0, −0.80) s0.18    | 0.4  | 0.5  | Stays low while she connects stars              |
-| Our sky (complete) | (0, 0.05) s0.60                                     | (0, 0.05) s0.50     | 0.45 | 0.7  | Triggered move into the finished constellation  |
-| Reasons            | (0, 0.50) s0.20                                     | (0, 0.58) s0.18     | 0.45 | 0.5  | Heart sits above the ring; cards never cover it |
-| Wish (candle)      | y −0.45 s0.35, rises to about y −0.15 while blowing | same                | 0.5  | 0.5  | Full rise only on `wishMerge`                   |
-| Afterglow          | (0.86, −0.78) s0.20                                 | (0.80, −0.85) s0.16 | 0.6  | 0.4  | Quiet corner companion, like Gallery            |
+| Section       | Desktop                                             | Mobile              | Gold | Glow | Note                                            |
+| ------------- | --------------------------------------------------- | ------------------- | ---- | ---- | ----------------------------------------------- |
+| Reasons       | (0, 0.50) s0.20                                     | (0, 0.58) s0.18     | 0.45 | 0.5  | Heart sits above the ring; cards never cover it |
+| Wish (candle) | y −0.45 s0.35, rises to about y −0.15 while blowing | same                | 0.5  | 0.5  | Full rise only on `wishMerge`                   |
+| Afterglow     | (0.86, −0.78) s0.20                                 | (0.80, −0.85) s0.16 | 0.6  | 0.4  | Quiet corner companion, like Gallery            |
 
 `--depth` stops (`engine/theme-timeline.ts`, verified: `STEPS` at lines 5–11 are `#memories` 0→0.5, `#timeline` 0.5→1, `#gallery` 1→0.5, `#wish` 0.5→1, `#finale` 1→0.5, each scrubbed `top bottom` → `bottom bottom`): keep neighbours interpolating smoothly. Suggested: Gallery 1 → 0.5, Dance 0.5, **Reasons 0.5 → 0.8**, Wish 0.8 → 1, Letter 1, Finale 1 → 0.5, **Afterglow 0.5 → 0.7**. Starlight stays at 1.
 
@@ -127,13 +126,20 @@ copy: {
   /* existing fields … */
   reasonsTitle: string;        // e.g. "Reasons"
   reasonsHint: string;         // e.g. "Spin it. Every one is true."
-  skyHint: string;             // e.g. "Connect the stars."
-  skyDone: string;             // shown when the heart appears
+  rangeTitle?: string;         // F10 launcher heading, default "Birthday Range"
+  rangeHint?: string;          // F10 launcher hint, default "Pop them all"
   blowHint: string;            // e.g. "Blow out the candle"
   afterglowTitle: string;
   afterglowIntro: string;
 };
 reasons: string[];             // exactly 12, each at most about 90 characters
+game?: {                       // F10; absent → Starlight shows only the aurora and line
+  words: string[];             // exactly 12, each at most 14 characters; banner order
+  spareWords?: string[];       // gold bonus balloons at streak 5+, at most 3 per game
+  bossWord: string;            // not in `words`
+  squadName?: string;
+  finalLine?: string;          // default "Happy birthday, {name}."
+};
 wish?: { mode?: 'candle' | 'star' };           // default 'candle', auto-falls back to 'star'
 letter: {
   /* existing fields … */
@@ -288,6 +294,8 @@ export function textToPoints(
 ---
 
 ### F3 — Our sky: join the stars into a heart (upgrades Starlight)
+
+> **Superseded by [F10](#f10--birthday-range-replaces-f3) (blueprint 090, 2026-11-28).** F3 was built and then removed: `ui/sky-constellation.tsx`, `engine/sky-layout.ts`, `SKY_WAIT`, `SKY_COMPLETE_EVENT`, the `skyHeartIn` director event and the `skyHint`/`skyDone`/`skyReveal` copy no longer exist. Kept for history.
 
 **Intent:** her memories become stars, and she draws the heart that was always there.
 
@@ -532,24 +540,46 @@ export function buildIcs(p: {
 
 ---
 
+### F10 — Birthday Range (replaces F3)
+
+**Intent:** an opt-in, playful moment. She pops floating balloons with a toy blaster; each pop bursts into dust that snaps into a compliment, then a heart-shaped boss balloon, then a banner of every word she collected.
+
+**Section:** `#starlight` keeps its id, aurora, 40 stars and `starlightLine`; the stage is 150 vh. The heart scrubs from its timeline pose to the `starlight` pose; `buildStarlight` fades the `[data-range-launch]` block in at 20 %. With motion, the line is positioned near the top and a compact launcher (title, **Play**) below the heart (blueprint 091); Calm and fallback keep natural flow. Without `config.game` the section is just the aurora and line.
+
+**Overlay (`ui/range-overlay.tsx`):** full-screen Radix Dialog (focus trap, Esc, ARIA) lazy-loaded with `next/dynamic`; its own transparent `<Canvas>` (`canvas/range-scene.tsx`) exists only while open. Lenis stops on open and restarts in one cleanup on every exit (finish, Skip, Esc, unmount); a hidden tab counts as Skip. Words are sampled first (`prepareWordPoints` in `canvas/text-points.ts`); if not ready in 2 s, or on WebGL context loss during play, it falls back to the Calm range. The context-loss listener is removed on unmount, so closing the game (which makes R3F force a context loss) never counts as a failure. It opens on a **menu** (blueprint 091): `rangeHint`, best score, how to play, **Play** / **Exit** (Exit just closes). Play samples the words; then a 3-2-1 "Match starting" countdown.
+
+**Play:** up to 5 balloons drift up (`canvas/balloons.tsx`, instanced, fresnel-rim gloss). Balloons rise at 1.4 + 0.12 × streak (capped at 6) units/s, 20 % slower on touch, with sideways drift; the hitbox is the balloon's own size. The blaster turns to point down the crosshair ray. Desktop: cursor aim, click (hold auto-fires about 7/s), right-click or Shift to scope (FOV 75 → 45, slight sway on high/mid), R reloads (12 shots, 0.6 s). Touch: drag the left half to look, Fire (≥ 88 px) and Scope buttons on the right. Keyboard: arrows aim, Space/Enter fire. Scoring 100 + 25 × streak; medals at streaks 2/3/5 (Double Pop, Triple Pop, Pop Spree). At streak 5+ a gold spare-word balloon appears (at most 3 per game). After the 12 words: the heart boss (4 hits) pops into `bossWord` and pulses the 3D heart.
+
+**Word dust (`canvas/word-dust.tsx`, `canvas/word-dust-shaders.ts`):** pool of 4 shader-driven `Points` (`tier.wordDust` points: 800/500/300); burst 0–180 ms, hold to 1.2 s, crumble to 2.0 s; billboarded and clamped inside the view.
+
+**Banner (`ui/word-banner.tsx`):** the 12 words in config order, then spares in pop order, then the boss word larger, then `finalLine` with `{name}`, a stats card, **Replay** (new `RangeState`, back to the countdown, words reused) and **Exit** (scrolls to `#gallery`). Both set `session.rangeDone` and save best score and medals via `persist.ts` `writeRangeStats`. Calm keeps a single **Continue**.
+
+**Calm / static (`sections/range-calm.tsx`):** inline, no canvas: 12 balloon buttons, a 3-tap boss button, the plain banner; Skip always visible.
+
+**Logic and tests:** `engine/range-state.ts` (pure; streaks, medals, spare cap, banner order, boss health, reload) + test; `engine/range-input.ts`; `engine/chime.ts` `playShot` (every shot), `playPop` (hit), `playStreak` (medal), `playFanfare` (boss pop), all muted-aware, silent before the gate tap); `tiers.ts` `wordDust`/`rangeSway`.
+
+**Out of scope for v1:** loadout screen, gyro aiming, pointer lock.
+
+---
+
 ## 5. Milestones (superseded)
 
 > **Superseded 2026-11-20** by the delivery map in §0 and the phase guides. Kept for history.
 
 Use `/plan` → `/blueprint` → `/implement`, then the skills named in the Tech Stack §10 (`critique`, `polish`, Emil `review-animations`, `animation-performance`, `break-ui`, `mobile-native`). Commit per milestone, update `progress.md` and `AI_SESSION_LOG.md`. **Do not start a milestone with a failing build or an unclean heart state.**
 
-| M       | Goal                        | Prompt to give Claude Code (adapt to the repo flow)                                                                                                                                                                                                                                                                                                                                     | Done when                                                                                                             |
-| ------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| **M22** | Prep and the risky spike    | "Read Phase 8. Draft ADRs for: microphone use, `localStorage` persistence, and the new section order. Extend config types, the sample site and `config.test.ts` (§3.1). Add `persist.ts` and `chime.ts`. Build a dev-only page or debug-panel tool that runs the blow detector from the microphone and shows `rms`, `lowRatio`, `flatness`, `blow` live. **Do not build visuals yet.**" | ADRs drafted; config validated by tests; blow readout tested on at least one iPhone and one Android; thresholds noted |
-| **M23** | F1 Finale spell             | "Implement `text-points`, the `aTextA/aTextB` attributes, the `uSpell/uSpellB` uniforms, the `finaleSpell` director event, the DOM layout rule and the quiet fallback."                                                                                                                                                                                                                 | Words legible on all tiers at 375 and 1440 px; heart ends exactly formed after any interruption                       |
-| **M24** | F2 Voice note               | "Implement the voice channel, ducking helper, `letter-voice` UI with transcript, and the failure handling."                                                                                                                                                                                                                                                                             | Ducking is smooth; transcript reachable; missing file handled                                                         |
-| **M25** | F3 Our sky                  | "Upgrade Starlight into the interactive constellation: layout helper, SVG interaction, labels, completion event, auto-complete on forward leave, Connect-for-me, and the heart path change."                                                                                                                                                                                            | All stars reachable by touch, mouse and keyboard; completion once per pass                                            |
-| **M26** | F4 Reasons ring             | "Implement the Reasons section: ring physics helper, cards, drag and scroll, keyboard and buttons, front-card chime and pulse, and the quiet list."                                                                                                                                                                                                                                     | Smooth on a mid-range phone; vertical scroll works over the ring on touch                                             |
-| **M27** | F5 Candle wish              | "Implement the candle, flame shader, cake particles by tier, `useBlow`, the permission UX, `candleOut`, the fallbacks, and the stop-the-mic rule on every exit path."                                                                                                                                                                                                                   | Mic stopped on all exits; real breath works; speech does not; fallbacks work                                          |
-| **M28** | F6 + F7 Afterglow and gifts | "Create the Afterglow container, the finale link, heart path and depth stops. Implement the gift boxes, reveal, plan card, countdown and `.ics` download."                                                                                                                                                                                                                              | `.ics` imports in three calendars; opened state persists                                                              |
-| **M29** | F8 Open when…               | "Implement the sealed notes with hold-to-open, the note dialog, counter and optional `unlockAt`."                                                                                                                                                                                                                                                                                       | Keyboard, focus and scroll-lock behaviour correct                                                                     |
-| **M30** | F9 Hidden hearts            | "Implement the hidden hearts state, the five placements, the found chip, the hint, and the secret room."                                                                                                                                                                                                                                                                                | All five findable by all inputs; persistence survives refresh and Replay                                              |
-| **M31** | Phase 8 QA                  | "Run the QA additions (§6) on real devices, tune tiers, run `/impeccable audit` and the Emil reviews, update the guidebook to v2.1 (as-built), and the release checklist."                                                                                                                                                                                                              | §6 passes; budgets met; documents updated                                                                             |
+| M       | Goal                           | Prompt to give Claude Code (adapt to the repo flow)                                                                                                                                                                                                                                                                                                                                     | Done when                                                                                                             |
+| ------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **M22** | Prep and the risky spike       | "Read Phase 8. Draft ADRs for: microphone use, `localStorage` persistence, and the new section order. Extend config types, the sample site and `config.test.ts` (§3.1). Add `persist.ts` and `chime.ts`. Build a dev-only page or debug-panel tool that runs the blow detector from the microphone and shows `rms`, `lowRatio`, `flatness`, `blow` live. **Do not build visuals yet.**" | ADRs drafted; config validated by tests; blow readout tested on at least one iPhone and one Android; thresholds noted |
+| **M23** | F1 Finale spell                | "Implement `text-points`, the `aTextA/aTextB` attributes, the `uSpell/uSpellB` uniforms, the `finaleSpell` director event, the DOM layout rule and the quiet fallback."                                                                                                                                                                                                                 | Words legible on all tiers at 375 and 1440 px; heart ends exactly formed after any interruption                       |
+| **M24** | F2 Voice note                  | "Implement the voice channel, ducking helper, `letter-voice` UI with transcript, and the failure handling."                                                                                                                                                                                                                                                                             | Ducking is smooth; transcript reachable; missing file handled                                                         |
+| **M25** | F3 Our sky (superseded by F10) | "Upgrade Starlight into the interactive constellation: layout helper, SVG interaction, labels, completion event, auto-complete on forward leave, Connect-for-me, and the heart path change."                                                                                                                                                                                            | All stars reachable by touch, mouse and keyboard; completion once per pass                                            |
+| **M26** | F4 Reasons ring                | "Implement the Reasons section: ring physics helper, cards, drag and scroll, keyboard and buttons, front-card chime and pulse, and the quiet list."                                                                                                                                                                                                                                     | Smooth on a mid-range phone; vertical scroll works over the ring on touch                                             |
+| **M27** | F5 Candle wish                 | "Implement the candle, flame shader, cake particles by tier, `useBlow`, the permission UX, `candleOut`, the fallbacks, and the stop-the-mic rule on every exit path."                                                                                                                                                                                                                   | Mic stopped on all exits; real breath works; speech does not; fallbacks work                                          |
+| **M28** | F6 + F7 Afterglow and gifts    | "Create the Afterglow container, the finale link, heart path and depth stops. Implement the gift boxes, reveal, plan card, countdown and `.ics` download."                                                                                                                                                                                                                              | `.ics` imports in three calendars; opened state persists                                                              |
+| **M29** | F8 Open when…                  | "Implement the sealed notes with hold-to-open, the note dialog, counter and optional `unlockAt`."                                                                                                                                                                                                                                                                                       | Keyboard, focus and scroll-lock behaviour correct                                                                     |
+| **M30** | F9 Hidden hearts               | "Implement the hidden hearts state, the five placements, the found chip, the hint, and the secret room."                                                                                                                                                                                                                                                                                | All five findable by all inputs; persistence survives refresh and Replay                                              |
+| **M31** | Phase 8 QA                     | "Run the QA additions (§6) on real devices, tune tiers, run `/impeccable audit` and the Emil reviews, update the guidebook to v2.1 (as-built), and the release checklist."                                                                                                                                                                                                              | §6 passes; budgets met; documents updated                                                                             |
 
 **Order rationale:** M22 de-risks the one feature that depends on device behaviour (the blow detector). M23–M27 are the experience upgrades in story order. M28–M30 build the Afterglow room last because it depends on the shared systems.
 
@@ -584,7 +614,7 @@ Use `/plan` → `/blueprint` → `/implement`, then the skills named in the Tech
 | **Plan details**                               | Date and time (with time zone), a general place name, an optional note (e.g. what to wear)            |
 | **3–5 "Open when…" notes**                     | A label and 1–3 short paragraphs each                                                                 |
 | **Secret note**                                | Title and paragraphs; an optional photo                                                               |
-| **Sky copy**                                   | `skyHint`, `skyDone` (a sentence)                                                                     |
+| **Birthday Range words**                       | `game.words` (12), `game.spareWords`, `game.bossWord`; optional `copy.rangeTitle`/`rangeHint`         |
 | **Copy for Reasons, Afterglow and the candle** | `reasonsTitle`, `reasonsHint`, `blowHint`, `afterglowTitle`, `afterglowIntro`                         |
 | **Hidden-heart hint**                          | One line that nudges without spoiling                                                                 |
 | **Real photos**                                | Still required before sharing (Phase 7 release items remain open)                                     |

@@ -1217,3 +1217,77 @@ Implemented M28–M33 in the order M28 → M32 → M29 → M31 → M30 → M33:
 - `next.config.ts`: `experimental.optimizePackageImports` for drei and framer-motion.
 - Skipped (already handled or not loaded): favicon-heart.svg and dance-vid.mp4 unreferenced; GiftCanvas already gated by `near`; gallery images already lazy via next/image; postprocessing already tier-gated; hidden tabs already pause rAF.
 - Not measured: Next 16 build output lists no per-route sizes; Lighthouse not run in this session.
+
+## 2026-11-28 — Love Site copy personalised from the Vilan & Buwi reference
+
+- Content only in `src/features/love/config/sites/p4cw7rctk4bacw4gvsz4qer46afg.ts`: copy lines, 8 memories, 5-entry timeline (Dec 2025 start, Feb 2026 public announcement, May 2026 first photoshoot, Sep 2026 graduation featured, today), letter, 12 reasons, secret note wording.
+- Birthday kept at 2026-11-29; gifts, photos, ids and hidden hint unchanged. Config tests and `tsc` pass.
+
+## 2026-11-28 — Dance Reel smoothing
+
+- `scripts/prepare-dance-video.mjs`: opening (source frames 1–32, rise + hand-take) interpolated 4× with ffmpeg `minterpolate` before RVM matting; manifest gains `warp` (opening gets 35% of scroll) and `dip` is now stored in scroll space. 121 → 210 frames; desktop 7.2 MB, mobile 4.3 MB.
+- `dance-reel-math.ts`: `frameFloat`, `warpProgress` (identity without `warp`). `dance-reel-player.ts`: crossfades neighbouring frames, falls back to nearest frame.
+- Dev setup: installed ffmpeg (winget Gyan.FFmpeg) and `private/matte-venv` (Python 3.13, torch CPU).
+
+## 2026-11-28: Love Site polish batch (letter, gifts, reasons, wish, cursor, petals)
+
+- Letter: seal-hole mask drops as the rods part (no notched rods); no auto-scroll while inking; visible "Hold to open" seal with hold-progress ring.
+- Gifts: SVG fallback stays until a gift View paints (`markGiftPainted`/`useGiftPainted` in `canvas/gift-stage.ts`); Views invalidate on mount.
+- Reasons: `BOOK_LEAD` (0.12) cover dwell, stage 250vh → 300vh; test updated.
+- Wish: heading laid out above the ring (ring centred on `WISH_STAR_NDC`), "Make a wish, Baby." via `copy.wishName`, ☝ removed, new blow hint; blow detector relative/burst thresholds plus one auto-gain mic retry for single-earbud mics.
+- Cursor: canvas hovers use `setLoveHover` (`[data-love-root][data-hover]`); gold hover rim on gallery frames.
+- Petals re-burst from the heart unless still mostly out; small-heart mini-hearts scaled up (big-heart burst unchanged).
+
+## 2026-11-28: Love Site polish batch 2
+
+- Gifts root cause: drei `View` (outside a Canvas) tracks its own div, not the `track` prop; `GiftView` now gives it `absolute inset-0` so it fills the gift button.
+- Reasons: `BOOK_LEAD` 0.3, stage 360vh. Wish: `buildWish` shares `sync()`, wider trigger, re-syncs candle visibility on refresh/creation.
+- Gallery: welcome scrub starts at 45% door travel; "Our Gallery" engraved on the arch face (z 0.136) behind the crest.
+
+## 2026-11-28: Love Site F10 Birthday Range (blueprint 090), replaces F3 Our sky
+
+- Removed F3: `ui/sky-constellation.tsx`, `engine/sky-layout.ts` (+test), `SKY_WAIT`, `SKY_COMPLETE_EVENT`, the `skyHeartIn` director event, and the `skyHint`/`skyDone`/`skyReveal` copy. `buildStarlight` now scrubs the heart to the `starlight` pose and fades in `[data-range-launch]`; stage 320vh → 150vh.
+- Added: `engine/range-state.ts` (+test), `engine/range-input.ts`, `canvas/{range-scene,balloons,word-dust}.tsx`, `canvas/word-dust-shaders.ts`, `ui/{range-overlay,range-hud,kill-feed,word-banner,night-sky}.tsx`, `sections/range-calm.tsx`.
+- Extended: `config` (`game`, `copy.rangeTitle`/`rangeHint` + tests), `tiers.ts` (`wordDust`, `rangeSway` + test), `session.rangeDone`, `persist.ts` (`readRangeStats`/`writeRangeStats` + test), `chime.ts` (`playPop`, `playStreak`), `text-points.ts` (`hashSeed`, `wordWidth`, `prepareWordPoints` + test).
+- Decisions (user): replace F3 entirely; stage about 150vh; delete `skyHeartIn` (boss pop uses `pulse`); the banner may hold up to 15 words plus the boss word.
+- Checks: lint and vitest (192) pass; tsc is clean for this change. `next build` stopped on a corrupted generated `.next/dev/types/routes.d.ts` (dev server artefact) plus an existing TS2352 in `engine/dance-reel-player.ts`. Manual and device QA are still pending.
+
+## 2026-11-29: Love Site F10 Birthday Range follow-ups (blueprint 091)
+
+- Calm-after-game root cause: `range-scene.tsx` added `webglcontextlost` in `onCreated` and never removed it; R3F's `forceContextLoss()` on unmount then fired `onFallback`. The listener now lives in a `Range` effect with cleanup.
+- `range-overlay.tsx`: new `menu` stage (hint, best score, how to play, Play / Exit); words are sampled after Play; Replay builds a new `RangeState` and returns to the countdown; Exit saves stats and scrolls to the gallery. `playShot` on every shot, `playFanfare` on the boss pop.
+- `range-scene.tsx`: the blaster `lookAt`s a point 10 units down the aim ray; muzzle shards come from the barrel tip. `balloons.tsx`: speed `(1.4 + 0.12 × streak) × (touch ? 0.8 : 1)`, sideways drift with bounce at |x| 4, hitbox 1.0×.
+- `chime.ts`: shared `playBurst` helper behind `playPop` (louder, brighter) and new `playShot`; `playRun` behind `playStreak` and new `playFanfare`.
+- `word-banner.tsx`: optional `onReplay` and `continueLabel`. `starlight.tsx`: line and launcher positioned against the sticky stage (`inset-x-0 mx-auto`; the old `left-1/2 -translate-x-1/2` was also overwritten by the GSAP `y` fade); Calm/fallback keep natural flow.
+- Config (user decisions): boss `LEGENDARY QUEEN`; regular `LEGENDARY` → `FLAWLESS` (removed from spares); test allows boss ≤ 16 characters.
+- Auto-prompt (user request): `buildStarlight` dispatches `RANGE_PROMPT_EVENT` (`session.ts`) on `#starlight` when the launcher fades in; `starlight.tsx` opens the overlay menu once per visit (not after `rangeDone`, not in Calm; site Replay re-arms it) and snaps back to the stage after a fast flick. Lenis stays stopped until Play or Exit.
+- Checks: eslint clean, vitest 155/155 for `src/features/love`; typecheck shows only the existing `PageProps` (excluded next-env) and `dance-reel-player.ts` TS2352. Manual QA pending.
+
+## 2026-11-29: Love Site gift row scroll clipping
+
+- Root cause: drei `View` scissor uses R3F `state.size.top`, which R3F measures with a 50 ms scroll debounce; the 30 fps gift ticker redrew with a stale canvas top, so gifts drifted and clipped while scrolling.
+- Fix: `canvas/gift-3d.tsx` `GiftCanvas` passes `resize={{ scroll: true, debounce: { scroll: 0, resize: 0 } }}`.
+
+## 2026-11-29: Love Site QA follow-ups (gifts removed, New Year note, jump buttons)
+
+- Removed the "Three little gifts" row: `afterglow.tsx` render, `afterglow.gifts` config/type/tests, `progressSet` `'gifts'` name, and the gift-only files (`afterglow-gifts`, `gift-box`, `gift-3d`, `gift-stage`, `gift-textures`, `gift-ribbon`, `countdown`, `ics` + tests).
+- Open-when note `note-christmas` → `note-new-year` ("Open when we walk into the new year"), new copy (not a "first").
+- New `ui/jump-buttons.tsx`: top/end buttons bottom-right (`right-14`, clear of the scrollbar), unlocked when `#finale` intersects and remembered via `loveKey(slug,'reachedFinale')`; Calm jumps instantly.
+
+## 2026-11-29: Timeline spiral card placement fixes
+
+- `sections/timeline.tsx`: desktop cards now `md:z-20` (no longer overlapped by later nodes/labels), width `min(26rem, 100% - 2rem)`, titles `hyphens-auto break-normal`.
+- `place()` measures each card: prefers alternating above/below, flips side if it would overflow the stage, then clamps top/left in px inside a 16px margin; re-runs after `document.fonts.ready`. Mobile docking unchanged.
+- `sections/letter.tsx`: in motion mode the title is positioned above the scroll out of flow, so the rolled scroll/seal sits at the vertical centre of the stage/backdrop.
+
+## 2026-11-29: Birthday Range moved into the Afterglow Game Room
+
+- Afterglow secret room keeps its "secret room" wording (the game is not spoiled); the revealed note (`afterglow.secret`: hidden-hearts paragraphs + gaming paragraphs) ends with a Play button.
+- New `ui/range-launcher.tsx` (extracted from Starlight): Play → `RangeOverlay` menu; Calm/WebGL fallback → `RangeCalm` inline; finishing stays in Afterglow. Calm: closing the note dialog reveals the inline note + launcher.
+- Starlight section removed: `sections/starlight.tsx`, `buildStarlight`, `RANGE_PROMPT_EVENT`, the `starlight` heart pose/petals, `copy.starlightLine`. Gallery heart drift now starts from the timeline pose.
+
+## 2026-11-29: Wish candle load speed + mic blow fix
+
+- `next.config.ts`: the global `Permissions-Policy: microphone=()` was blocking `getUserMedia`, so the mic always fell to "denied". Added a later `/love/:path*` rule with `microphone=(self)` (Next: last matching key wins); shop routes stay blocked.
+- `canvas/wish-candle.tsx`: Physical → Standard materials (no sheen/clearcoat); removed the flame `pointLight` (adding a light recompiled every lit material) in favour of a flickering wax emissive; `gl.compileAsync` warms the cake shaders while hidden.
+- `canvas/love-canvas.tsx`: `WishCandle` mounts (hidden) from Gallery/Reasons near, in its own Suspense separate from `WishStar`.
